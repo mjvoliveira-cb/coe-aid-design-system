@@ -1,0 +1,74 @@
+/* Generated from tokens.css. Run node scripts/generate-theme-tokens.cjs to update. */
+[data-theme="malty"] {
+  --ds-bg: #f0f2f3;
+  --ds-surface: #ffffff;
+  --ds-surface-muted: #e7edef;
+  --ds-text: #212833;
+  --ds-text-muted: #314550;
+  --ds-border: #b6c7ce;
+  --ds-primary: #212833;
+  --ds-on-primary: #ffffff;
+  --ds-primary-hover: #314550;
+  --ds-focus: #2365a8;
+  --ds-success: #166a3a;
+  --ds-success-bg: #cdfadf;
+  --ds-warning: #6a4c00;
+  --ds-warning-bg: #fff3d0;
+  --ds-danger: #9c2525;
+  --ds-danger-bg: #ffe1e1;
+  --ds-chart-1: #16875a;
+  --ds-chart-2: #3974ac;
+  --ds-chart-3: #9269a4;
+  --ds-font: var(--ds-foundation-font-family);
+  --ds-radius-control: 16px;
+  --ds-radius-card: 16px;
+  --ds-status-theme-mapping: "legacy-unverified";
+}
+
+[data-theme] {
+  --ds-foundation-font-family: "Montserrat", system-ui, sans-serif;
+  --ds-foundation-space-unit: 8px;
+  --ds-foundation-space-exceptional: 4px;
+  --ds-foundation-grid-columns-mobile: 4;
+  --ds-foundation-grid-columns-tablet: 8;
+  --ds-foundation-grid-columns-desktop: 12;
+  --ds-foundation-grid-gutter-mobile: 16px;
+  --ds-foundation-grid-gutter-tablet: 24px;
+  --ds-foundation-grid-gutter-desktop: 32px;
+  --ds-foundation-control-height-s: 32px;
+  --ds-foundation-control-height-m: 40px;
+  --ds-foundation-control-height-l: 48px;
+  --ds-foundation-control-height-xl: 56px;
+  --ds-foundation-table-row-condensed: 48px;
+  --ds-foundation-table-row-comfortable: 56px;
+  --ds-foundation-table-row-descriptive: 64px;
+  --ds-foundation-topbar-height: 80px;
+  --ds-foundation-icon-canvas: 24px;
+  --ds-foundation-icon-stroke: 2px;
+  --ds-foundation-icon-corner-radius: 2px;
+  --ds-foundation-chart-line-width: 1px;
+
+  
+  --ds-status-theme-mapping: "proposal";
+  --ds-status-foundation-sizing: "guide-candidate-m3-pending";
+  --ds-status-foundation-type: "montserrat-required-scale-pending";
+  --ds-status-foundation-responsive: "breakpoints-pending";
+  --ds-status-foundation-shape: "pending";
+  --ds-status-foundation-elevation: "pending";
+  --ds-status-foundation-motion: "pending";
+  --ds-status-colours: "legacy-values-unapproved";
+  --ds-status-semantic-mappings: "proposed-unapproved";
+  --ds-status-mode-support: "legacy-implementation-only";
+
+  
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+  --ds-content-width: 1280px;
+  --ds-duration: 180ms;
+}

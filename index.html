@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="aid" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Carlsberg AiD Design System</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app-theme-previews.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">A</span><span>Carlsberg AiD <small>DESIGN SYSTEM</small></span></a>
+    <div class="topbar-right">
+      <label for="theme">Theme</label>
+      <select id="theme" aria-describedby="theme-help">
+        <optgroup label="Official theme proposals">
+          <option value="carlsberg-group">Carlsberg Group</option>
+          <option value="aid-modern">Carlsberg AiD Modern</option>
+        </optgroup>
+        <optgroup label="Legacy and application references">
+          <option value="aid">Legacy: Carlsberg AiD system</option>
+          <option value="malty">Legacy: Malty Global</option>
+          <option value="carlsberg-global">Legacy: Carlsberg Global</option>
+        </optgroup>
+        <optgroup label="Application previews">
+        <option value="connected-worker">Connected Worker</option>
+        <option value="portfolio-hub">Portfolio Hub</option>
+        </optgroup>
+      </select>
+      <label for="appearance">Theme appearance</label>
+      <select id="appearance" aria-describedby="theme-help">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </header>
+  <div class="shell" id="top">
+    <aside class="sidebar">
+      <div class="sidebar-title">THE SYSTEM</div>
+      <nav aria-label="Sections">
+        <p>Foundations</p>
+        <a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#space">Space &amp; alignment</a><a href="#motion">Motion</a>
+        <p>Components</p>
+        <a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#panels">Panels</a><a href="#aid-patterns">AID patterns</a><a href="#carlsberg-patterns">Carlsberg Global patterns</a><a href="#tags">Stage, status &amp; AI tags</a><a href="#text">Text &amp; status</a><a href="#layout">Layout</a><a href="#data">Data display</a>
+        <p>Get started</p><a href="#usage">Using the tokens</a><a href="#sources">Sources</a>
+      </nav>
+    </aside>
+    <main id="main">
+      <div class="intro">
+        <span class="eyebrow">FOUNDATIONS &amp; COMPONENTS</span>
+        <h1>Design system</h1>
+        <p class="lead">A shared language for clear, consistent digital experiences. Explore the foundations and building blocks for two official theme proposals, with legacy and application references.</p>
+        <p id="theme-help" class="theme-note">The selectors preview the catalogue; the two official themes are proposals pending source and design approval. Appearance applies to AiD Modern, legacy Carlsberg AiD system, Connected Worker and Portfolio Hub, and to the AiD examples. Carlsberg Group, legacy Malty Global and legacy Carlsberg Global remain light. Application previews show mapped tokens, not full component styles. Selection does not change other applications.</p>
+      </div>
+      <section id="colour">
+        <div class="section-head"><span class="eyebrow">01 / FOUNDATIONS</span><h2>Colour</h2><p>Use semantic roles to keep interfaces consistent as the theme changes. Communicate status in words as well as colour.</p></div>
+        <h3>Core palette</h3>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-colour" style="background:var(--ds-bg)"></div><strong>Background</strong><code>--ds-bg</code></div>
+          <div class="swatch"><div class="swatch-colour" style="background:var(--ds-surface)"></div><strong>Surface</strong><code>--ds-surface</code></div>
+          <div class="swatch"><div class="swatch-colour" style="background:var(--ds-text)"></div><strong>Text</strong><code>--ds-text</code></div>
+          <div class="swatch"><div class="swatch-colour" style="background:var(--ds-primary)"></div><strong>Primary</strong><code>--ds-primary</code></div>
+          <div class="swatch"><div class="swatch-colour" style="background:var(--ds-border)"></div><strong>Border</strong><code>--ds-border</code></div>
+          <div class="swatch"><div class="swatch-colour" style="background:var(--ds-focus)"></div><strong>Focus</strong><code>--ds-focus</code></div>
+        </div>
+        <h3>Meaning &amp; data</h3>
+        <div class="example row"><span class="badge success">Success</span><span class="badge warning">Needs attention</span><span class="badge danger">Error</span><span class="chart-key"><i></i> Category A</span><span class="chart-key chart-two"><i></i> Category B</span><span class="chart-key chart-three"><i></i> Category C</span></div>
+        <p class="caption">Categorical chart colours are separate from status colours. Pair chart colours with labels or patterns.</p>
+      </section>
+      <section id="type"><div class="section-head"><h2>Type</h2><p>Each theme specifies its own font stack. Use clear hierarchy and comfortable line lengths.</p></div>
+        <div class="example type-list"><div><span>Display / 48</span><strong class="type-display">Make ideas happen.</strong></div><div><span>Heading / 32</span><strong class="type-heading">A clear direction</strong></div><div><span>Subheading / 20</span><strong class="type-subheading">From insight to action</strong></div><div><span>Body / 16</span><p>Build experiences that are useful, inclusive and easy to understand.</p></div><div><span>Caption / 13</span><small>Supporting information and labels</small></div></div>
+      </section>
+      <section id="shape"><div class="section-head"><h2>Shape</h2><p>Controls and cards share a deliberate shape language within each theme.</p></div><div class="example row shape-demo"><div>Control <code>--ds-radius-control</code></div><div>Card <code>--ds-radius-card</code></div></div></section>
+      <section id="space"><div class="section-head"><h2>Space &amp; alignment</h2><p>Build rhythm on a four-pixel increment. Align text, controls and cards to a shared edge; increase spacing between unrelated groups.</p></div><div class="example spacing"><div><span>4</span><i style="width:var(--ds-space-1)"></i></div><div><span>8</span><i style="width:var(--ds-space-2)"></i></div><div><span>16</span><i style="width:var(--ds-space-4)"></i></div><div><span>24</span><i style="width:var(--ds-space-5)"></i></div><div><span>32</span><i style="width:var(--ds-space-6)"></i></div><div><span>48</span><i style="width:var(--ds-space-7)"></i></div><div><span>64</span><i style="width:var(--ds-space-8)"></i></div></div></section>
+      <section id="motion"><div class="section-head"><h2>Motion</h2><p>Use restrained transitions to clarify interaction. Respect reduced-motion preferences.</p></div><div class="example"><button class="button secondary" type="button">Hover or focus me</button> <code>--ds-duration</code></div></section>
+      <section id="buttons"><div class="section-head"><span class="eyebrow">02 / COMPONENTS</span><h2>Buttons</h2><p>Use one primary action per context. Secondary and quiet actions support it.</p></div><div class="example row"><button class="button primary" type="button">Primary action</button><button class="button secondary" type="button">Secondary action</button><button class="button quiet" type="button">Quiet action</button><button class="button primary" type="button" disabled>Disabled</button></div></section>
+      <section id="forms"><div class="section-head"><h2>Forms</h2><p>Use persistent labels, concise guidance and actionable errors.</p></div><div class="example form-demo"><label for="example-name">Project name</label><input id="example-name" placeholder="Enter a name"><span class="caption">Use a short, descriptive name.</span><label for="example-description">Description</label><textarea id="example-description" rows="3" placeholder="Describe the idea"></textarea><label class="checkbox"><input type="checkbox"> Include in the overview</label></div></section>
+      <section id="panels"><div class="section-head"><h2>Panels</h2><p>Group related information in calm, readable surfaces.</p></div><div class="panel-grid"><article class="example"><span class="eyebrow">WORKSPACE</span><h3>Ideas in progress</h3><p>Give every initiative a clear owner, status and next step.</p><span class="badge success">On track</span></article><article class="example muted-panel"><span class="eyebrow">OVERVIEW</span><h3>Make space for clarity</h3><p>Use muted surfaces to distinguish supporting content.</p><button class="button secondary" type="button">View details</button></article></div></section>
+      <section id="aid-patterns"><div class="section-head"><h2>AID patterns</h2><p>Cards, a yellow active indicator and a blue progress bar. This illustrative example always shows the Carlsberg AiD system, regardless of the selected catalogue theme.</p></div>
+        <div class="aid-preview" data-theme="aid" data-mode="light">
+          <nav class="aid-preview-nav" aria-label="Example workspace navigation"><span class="aid-preview-active" aria-current="page">Overview</span><span>Ideas</span><span>Explore</span></nav>
+          <div class="aid-preview-cards"><article class="aid-card"><span class="aid-card-label">Total ideas</span><strong>28</strong><small>Active ideas</small></article><article class="aid-card"><span class="aid-card-label">Assessment rate</span><strong>67%</strong><small>4 of 6 in assessment</small><div class="aid-progress" role="progressbar" aria-label="Assessment rate" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100"><span></span></div></article></div>
+          <article class="aid-card aid-process"><strong>Progression</strong><p class="caption">A translucent panel with a crisp, labelled progress indicator.</p><div class="aid-progress" role="progressbar" aria-label="Progression" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span></span></div><small>3 of 5 steps complete</small></article>
+        </div>
+      </section>
+      <section id="carlsberg-patterns">
+        <div class="section-head"><h2>Carlsberg Global patterns</h2><p>Illustrative adaptations of the CarlShare design system. This example always uses the Carlsberg Global theme, regardless of the catalogue selection.</p></div>
+        <div class="group-preview" data-theme="carlsberg-global">
+          <div class="group-hero">
+            <span class="group-eyebrow">Carlsberg Global / Design foundations</span>
+            <p class="group-display"><span>Better</span><strong>ideas</strong></p>
+          </div>
+          <div class="group-content">
+            <p class="group-eyebrow">Our approach</p>
+            <h3>Ideas into action</h3>
+            <p>A clear visual language for sharing stories and making progress visible.</p>
+            <div class="group-actions">
+              <button class="group-button" type="button">Primary action</button>
+              <button class="group-button group-button-ghost" type="button">Secondary action</button>
+            </div>
+            <div class="group-cards">
+              <article class="group-card"><p class="group-eyebrow">01 / Discover</p><h4>Find the opportunity</h4><p>Start with a clear need and bring the right people together.</p></article>
+              <article class="group-card group-card-green"><p class="group-eyebrow">02 / Deliver</p><h4>Make a difference</h4><p>Turn shared ideas into meaningful outcomes.</p></article>
+            </div>
+          </div>
+        </div>
+        <p class="caption">This theme uses Montserrat and system font fallbacks. Supply the font through your own licensed font hosting if it is not installed on the user's device.</p>
+      </section>
+      <section id="tags"><div class="section-head"><h2>Stage, status &amp; AI tags</h2><p>Use labelled tags to distinguish lifecycle stages, statuses and AI. These examples always show Carlsberg AiD system colours; colour complements the text, never replaces it.</p></div>
+        <div class="example aid-tags" data-theme="aid" data-mode="light">
+          <h3>Stages</h3>
+          <div class="row">
+            <span class="aid-tag aid-stage-tag" style="--tag-color:var(--ds-tag-intake)"><span class="aid-stage-number">1</span> Intake</span>
+            <span class="aid-tag aid-stage-tag" style="--tag-color:var(--ds-tag-assess)"><span class="aid-stage-number">2</span> Assess</span>
+            <span class="aid-tag aid-stage-tag" style="--tag-color:var(--ds-tag-design)"><span class="aid-stage-number">3</span> Design</span>
+            <span class="aid-tag aid-stage-tag" style="--tag-color:var(--ds-tag-build)"><span class="aid-stage-number">4</span> Build</span>
+            <span class="aid-tag aid-stage-tag" style="--tag-color:var(--ds-tag-release)"><span class="aid-stage-number">5</span> Release</span>
+            <span class="aid-tag aid-stage-tag aid-tag-run" style="--tag-color:var(--ds-tag-run)"><span class="aid-stage-number">6</span> Run</span>
+          </div>
+          <h3>Statuses</h3>
+          <div class="row">
+            <span class="aid-tag" style="--tag-color:var(--ds-tag-draft)"><i></i>Draft</span>
+            <span class="aid-tag" style="--tag-color:var(--ds-tag-active)"><i></i>Active</span>
+            <span class="aid-tag" style="--tag-color:var(--ds-tag-blocked)"><i></i>Blocked</span>
+            <span class="aid-tag" style="--tag-color:var(--ds-tag-rejected)"><i></i>Rejected</span>
+            <span class="aid-tag" style="--tag-color:var(--ds-tag-decommissioned)"><i></i>Decommissioned</span>
+            <span class="aid-tag" style="--tag-color:var(--ds-tag-archived)"><i></i>Archived</span>
+            <span class="aid-tag" style="--tag-color:var(--ds-tag-deleted)"><i></i>Deleted</span>
+          </div>
+          <h3>AI</h3><span class="aid-tag aid-tag-ai">AI</span>
+          <p class="caption">Stage labels use their stage colour, without dots. The Run tag uses white on green. Some colour combinations do not meet WCAG contrast requirements; review accessible alternatives before production use.</p>
+        </div>
+      </section>
+      <section id="text"><div class="section-head"><h2>Text &amp; status</h2><p>Use direct language and readable contrast. Never rely on colour alone.</p></div><div class="example"><strong>Project update</strong><p>The team has reviewed the proposal and identified the next steps.</p><span class="badge warning">Awaiting review</span></div></section>
+      <section id="layout"><div class="section-head"><h2>Layout</h2><p>Use a consistent content width, responsive gutters and predictable navigation.</p></div><div class="example layout-demo"><div>Navigation</div><div>Main content<br><small>Use a single clear page heading and group related content.</small></div></div></section>
+      <section id="data"><div class="section-head"><h2>Data display</h2><p>Keep tables scannable with concise headings and clear status labels.</p></div><div class="example table-wrap"><table><thead><tr><th scope="col">Initiative</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Workflow improvement</td><td>Operations</td><td><span class="badge success">On track</span></td></tr><tr><td>Knowledge assistant</td><td>Technology</td><td><span class="badge warning">In review</span></td></tr></tbody></table></div></section>
+      <section id="usage"><div class="section-head"><span class="eyebrow">03 / GET STARTED</span><h2>Using the tokens</h2><p>Download a standalone theme or all themes. Use the same semantic names in your application and set the matching theme on the root element.</p></div><div class="example"><pre><code>&lt;html data-theme="malty"&gt;
+  &lt;head&gt;
+    &lt;link rel="stylesheet" href="malty.css"&gt;
+  &lt;/head&gt;
+        &lt;body&gt;...&lt;/body&gt;
+      &lt;/html&gt;</code></pre><pre><code>/* In your application stylesheet: */
+.card {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border-radius: var(--ds-radius-card);
+}</code></pre><p>For AiD Modern dark mode, add <code>data-mode="dark"</code> to the same element. Carlsberg Group and Malty legacy mappings are light-only. These theme mappings are proposals, not approved M3 values. See the token architecture documentation for source status, semantic roles and compatibility guidance.</p><div class="row"><a class="button secondary link-button" href="themes/carlsberg-group.css" download>Download Carlsberg Group tokens</a><a class="button secondary link-button" href="themes/aid-modern.css" download>Download Carlsberg AiD Modern tokens</a><a class="button secondary link-button" href="themes/aid.css" download>Download legacy Carlsberg AiD system tokens</a><a class="button secondary link-button" href="themes/malty.css" download>Download legacy Malty tokens</a><a class="button secondary link-button" href="themes/carlsberg-global.css" download>Download legacy Carlsberg Global tokens</a><a class="button secondary link-button" href="tokens.css" download>Download all CSS tokens</a></div><p class="caption"><a href="docs/TOKEN-ARCHITECTURE.md">Read the canonical token architecture and approval register.</a></p></div></section>
+      <section id="sources"><div class="section-head"><h2>Sources &amp; scope</h2><p>These themes are starting points, not a complete or verified transcription of Figma. Review values and components with the design owners before adopting them as an authoritative standard.</p></div><a href="https://www.figma.com/design/364pOAA9SI9kB856FKhdHH/Malty-3.0?node-id=2015-11314">Open Malty 3.0 in Figma ↗</a></section>
+      <footer>Carlsberg AiD Design System <span>Designed for shared understanding.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
