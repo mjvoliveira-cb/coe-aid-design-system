@@ -44,9 +44,9 @@ sections under the hierarchy above rather than creating duplicate pages:
 
 | Area | Existing catalogue anchors | Canonical source records | Coverage boundary |
 | --- | --- | --- | --- |
-| Foundations | `colour`, `type`, `shape`, `space`, `motion`, `layout` | [Token architecture](./TOKEN-ARCHITECTURE.md), [Group proposal](../themes/carlsberg-group/THEME.md), [AiD Modern proposal](../themes/aid-modern/THEME.md) | Current examples are limited specimens. Grid, elevation, responsive and accessibility guidance remain primarily in the architecture/theme specifications. |
-| Components | `buttons`, `forms`, `panels`, `tags`, `text`, `data` | [Component architecture](./COMPONENT-ARCHITECTURE.md), [token architecture](./TOKEN-ARCHITECTURE.md), both theme proposals | Current page does not provide a complete application shell, feedback/notification, dialog/menu/overlay or loading/empty/error implementation. |
-| Patterns | `aid-patterns`, `carlsberg-patterns`, and the layout/data specimens | [Component architecture](./COMPONENT-ARCHITECTURE.md) and the relevant Group/AiD Modern proposal | The two themed previews are fixed-theme static examples; they are not complete reusable patterns or workflow implementations. Search/filter and data-review workflows are not currently demonstrated. |
+| Foundations | `colour`, `type`, `shape`, `space`, `motion`, `layout` | [Token architecture](./TOKEN-ARCHITECTURE.md), [Group proposal](../themes/carlsberg-group/THEME.md), [AiD Modern proposal](../themes/aid-modern/THEME.md) | The catalogue now compares proposed semantic colour mappings and shows typography, spacing, grid and narrow-layout specimens. Exact Malty 3.0 values, official breakpoints, accessibility and several foundation decisions remain unverified or pending. |
+| Components | `buttons`, `forms`, `panels`, `tags`, `text`, `data`, `dialog-demo` and linked entry IDs | [Component architecture](./COMPONENT-ARCHITECTURE.md), [token architecture](./TOKEN-ARCHITECTURE.md), both theme proposals | Core button, text/search input, select, navigation, card, badge, table and dialog guidance/specimens are present. The dialog demonstrates bounded native open/close behavior; no production component library, complete application shell, notification system, menu/overlay suite or loading/empty/error implementation is provided. |
+| Patterns | `aid-patterns`, `carlsberg-patterns`, and the layout/data specimens | [Component architecture](./COMPONENT-ARCHITECTURE.md) and the relevant Group/AiD Modern proposal | The fixed legacy-theme previews remain static and are not complete reusable patterns or workflow implementations. Search/filter input and data review remain bounded specimens, not end-to-end workflows. |
 | Adoption and sources | `usage`, `sources` | [Catalogue architecture](./CATALOGUE-ARCHITECTURE.md), [token architecture](./TOKEN-ARCHITECTURE.md), both theme proposals | These sections link to token downloads and source guidance. They do not grant approval to use pending values. |
 
 Items not represented by a catalogue anchor are **Pending**, not silently
@@ -108,9 +108,10 @@ the root theme selector's validation scope is recorded explicitly. Add a
 separate JSON registry only if a consumer needs to query entries independently
 of the HTML; do not maintain duplicate metadata pre-emptively.
 
-The current page's buttons, forms, tables, tags, panels and fixed-theme previews
-are static visual specimens. Native browser focus, selection or text entry in
-a specimen is not proof of a reusable component contract. The global theme
+Most buttons, forms, tables, tags, panels and fixed-theme previews are visual
+specimens. Native text entry and selection are browser-provided interactions;
+the dialog demonstrates only its native open/close path. None proves a reusable
+component implementation or complete interaction contract. The global theme
 selector is an interactive demonstration; its current selection/appearance
 behavior is not the same as approval of theme values or mode coverage. No
 production component library is present.
@@ -134,9 +135,10 @@ Use the selected root theme for ordinary examples. A side-by-side comparison
 may be used where a component's visual differences need direct comparison:
 place each specimen inside its own theme-scoped container, keep identical
 content/anatomy/behavior, and label the comparison as proposal evidence.
-Do not add duplicate themed markup for every entry. The existing AiD and Group
-examples are fixed legacy-theme demonstrations; they are not a side-by-side
-comparison of the two official proposals.
+Do not add duplicate themed markup for every entry. The catalogue's semantic
+colour comparison scopes panels to the two official proposals; the separate AiD
+and Group examples remain fixed legacy-theme demonstrations, not comparisons of
+the official proposals.
 
 Both official theme values remain proposals pending source/design approval.
 Only expose modes supported by the existing implementation and state their

@@ -11,8 +11,9 @@ button, input, select, textarea { font: inherit; }
 .brand small { display: block; font-size: 9px; font-weight: 600; letter-spacing: .18em; margin-top: 4px; }
 .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 12px; font-size: 24px; }
 .topbar-right { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; }
-select, input:not([type="checkbox"]), textarea { min-height: 44px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-control); background: var(--ds-surface); color: var(--ds-text); padding: 10px 14px; }
+select, input:not([type="checkbox"]), textarea { min-height: 44px; border: 1px solid var(--ds-role-border-control); border-radius: var(--ds-radius-control); background: var(--ds-role-field-background); color: var(--ds-role-text-primary); padding: 10px 14px; }
 select { cursor: pointer; }
+select option { background: var(--ds-role-popup-background); color: var(--ds-role-popup-foreground); }
 .shell { max-width: 1600px; margin: auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 50px; padding: 48px 4% 0; }
 .sidebar { align-self: start; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-bottom: 24px; }
 .sidebar-title, .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .15em; color: var(--ds-text-muted); }
@@ -113,6 +114,44 @@ code { font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; overflo
 .table-wrap { overflow-x: auto; } table { width: 100%; border-collapse: collapse; text-align: left; } th, td { padding: 12px; border-bottom: 1px solid var(--ds-border); white-space: nowrap; } th { font-size: 12px; color: var(--ds-text-muted); } tbody tr:last-child td { border-bottom: 0; }
 pre { overflow-x: auto; padding: 20px; background: var(--ds-surface-muted); border-radius: var(--ds-radius-control); margin: 0 0 16px; } pre code { white-space: pre; }
 footer { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ds-border); padding: 24px 0; font-size: 12px; font-weight: 700; } footer span { color: var(--ds-text-muted); font-weight: 400; }
+
+.foundation-table { margin-top: 20px; }
+.foundation-table table { min-width: 620px; }
+.foundation-table caption { padding: 0 12px 12px; color: var(--ds-role-text-secondary); text-align: left; font-weight: 700; }
+.theme-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.theme-sample { min-width: 0; padding: 18px; border: 1px solid var(--ds-role-border-default); border-radius: var(--ds-radius-card); background: var(--ds-role-page-background); color: var(--ds-role-text-primary); }
+.theme-sample h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 16px; }
+.role-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.role-swatches > div { display: grid; min-width: 0; gap: 4px; padding: 8px; border: 1px solid var(--ds-role-border-default); border-radius: var(--ds-radius-control); background: var(--ds-role-surface-raised); }
+.role-swatches i { display: block; height: 28px; border: 1px solid var(--ds-role-border-default); border-radius: 2px; }
+.role-swatches span { font-size: 12px; font-weight: 700; }
+.role-swatches code { font-size: 10px; }
+.theme-sample > .caption { margin: 12px 0 0; }
+.component-entry { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--ds-role-border-default); }
+.component-entry h3 { margin-top: 0; }
+.component-entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.component-entry-grid p { min-width: 0; margin: 0; }
+.entry-sources { margin: 14px 0 0; color: var(--ds-role-text-secondary); font-size: 12px; }
+.entry-sources a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.responsive-layout-demo { display: grid; gap: 18px; }
+.grid-demo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ds-space-3); }
+.grid-demo span { min-height: var(--ds-space-5); border: 1px solid var(--ds-role-border-default); border-radius: 2px; background: var(--ds-role-surface-subtle); }
+.specimen-top-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 12px 16px; border-bottom: 1px solid var(--ds-role-border-default); background: var(--ds-role-navigation-background); color: var(--ds-role-navigation-foreground); }
+.specimen-top-nav a { padding: 6px 0; color: inherit; text-decoration: none; border-bottom: 2px solid transparent; }
+.specimen-top-nav a[aria-current="page"] { border-bottom-color: var(--ds-role-navigation-indicator); font-weight: 700; }
+.specimen-top-nav a:focus-visible { outline-color: var(--ds-role-focus-indicator); }
+dialog { width: max-content; max-width: calc(100vw - 2 * var(--ds-space-4)); padding: var(--ds-space-6); border: 1px solid var(--ds-role-border-default); border-radius: var(--ds-radius-card); background: var(--ds-role-surface-raised); color: var(--ds-role-text-primary); }
+dialog h4 { margin: 0 0 12px; }
+dialog p { max-width: 48ch; }
+dialog form { display: flex; justify-content: flex-end; margin-top: var(--ds-space-5); }
 @media (max-width: 760px) { .shell { display: block; padding-top: 24px; }.sidebar { position: static; max-height: none; padding: 0 0 24px; }.sidebar nav { display: flex; flex-wrap: wrap; gap: 5px; }.sidebar nav p { flex-basis: 100%; margin-top: 16px; }.sidebar nav a { border: 1px solid var(--ds-border); border-radius: 999px; padding: 4px 10px; }.swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.panel-grid { grid-template-columns: 1fr; }.type-list > div { grid-template-columns: 1fr; gap: 6px; }.topbar { padding: 14px 4%; flex-wrap: wrap; }.topbar-right { flex-wrap: wrap; }.topbar-right label { font-size: 12px; } }
 @media (max-width: 420px) { .brand { font-size: 15px; }.brand-mark { width: 34px; height: 34px; }.topbar select { max-width: 150px; }.example { padding: 18px; }.layout-demo { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+@media (max-width: 760px) {
+  .theme-comparison, .component-entry-grid { grid-template-columns: 1fr; }
+  .grid-demo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .role-swatches { grid-template-columns: 1fr; }
+  dialog { padding: var(--ds-space-4); }
+}

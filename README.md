@@ -36,7 +36,9 @@ approach, current coverage gaps and guidance for AI coding agents.
 The page is an illustrative reference, not a production component library.
 “Implemented & validated” applies only to explicitly listed checks and does
 not imply design approval, accessibility conformance or contrast compliance.
-The two official themes remain proposals.
+The Foundations and core Components sections include source-traceable specimens
+for both official theme proposals. Their presence does not imply that the
+specimens are production components or that the proposed values are approved.
 For source-backed entry details, use the [Carlsberg Group theme proposal](./themes/carlsberg-group/THEME.md),
 [AiD Modern theme proposal](./themes/aid-modern/THEME.md), [shared component contract](./docs/COMPONENT-ARCHITECTURE.md)
 and [token architecture](./docs/TOKEN-ARCHITECTURE.md).
