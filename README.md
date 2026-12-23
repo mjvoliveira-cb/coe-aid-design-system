@@ -32,6 +32,9 @@ stable entry IDs; status and example-type metadata distinguish proposed
 specimens from bounded demonstrations. The [catalogue architecture](./docs/CATALOGUE-ARCHITECTURE.md)
 defines the lifecycle labels, source-traceability rules, theme comparison
 approach, current coverage gaps and guidance for AI coding agents.
+The [AI Design System Guidelines](./docs/AI-DESIGN-SYSTEM-GUIDELINES.md)
+provide the practical workflow for applying these proposals in consuming
+applications.
 
 The page is an illustrative reference, not a production component library.
 “Implemented & validated” applies only to explicitly listed checks and does
