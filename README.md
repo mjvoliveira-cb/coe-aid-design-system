@@ -1,137 +1,140 @@
-# Project ...
+# Carlsberg AiD Design System
 
-## Scope
+A browser-based catalogue for a shared design-token foundation and two official
+theme proposals: **Carlsberg Group** and **Carlsberg AiD Modern**. Historical
+themes and Connected Worker / Portfolio Hub application previews remain
+available for compatibility and comparison. Source values are not automatically
+approved design decisions; consult the token status and source register.
 
-This project...
+## Run locally
 
-## Project structure
+From this directory, run `python3 -m http.server 8000`, then open
+<http://localhost:8000/>. No build step or package installation is required.
 
-```
-data/
- ├── raw/              # Raw Data (não versionados)
- └── processed/        # Agregated Data (Parquet)
+## Official theme token exports
 
-src/
- ├── .../
- └── models_daily/
-```
+| Theme proposal | Generated file | Canonical attribute | Mode in current implementation |
+| --- | --- | --- | --- |
+| Carlsberg Group | [`carlsberg-group.css`](./themes/carlsberg-group.css) | `data-theme="carlsberg-group"` | Light compatibility mapping |
+| Carlsberg AiD Modern | [`aid-modern.css`](./themes/aid-modern.css) | `data-theme="aid-modern"` | Existing light/dark compatibility mapping |
 
----
+These are source-backed proposals, not approved final theme values. Existing
+Carlsberg Group and AiD colors are retained as **legacy/unapproved compatibility
+values** until their mappings are verified against Malty 3.0 and approved.
+CSS custom properties beginning `--ds-status-*` expose candidate status
+metadata only; they are not visual values.
 
-## Data
+## Catalogue structure and status
 
-Files in `data/raw/` **are not versioned** due to dimension.
+The catalogue uses one information hierarchy for **Foundations**, **Components**,
+**Patterns**, and **Adoption and sources**. Its current section anchors are the
+stable entry IDs; status and example-type metadata distinguish proposed
+specimens from bounded demonstrations. The [catalogue architecture](./docs/CATALOGUE-ARCHITECTURE.md)
+defines the lifecycle labels, source-traceability rules, theme comparison
+approach, current coverage gaps and guidance for AI coding agents.
 
-to execute the project they need to be added to:
+The page is an illustrative reference, not a production component library.
+“Implemented & validated” applies only to explicitly listed checks and does
+not imply design approval, accessibility conformance or contrast compliance.
+The two official themes remain proposals.
+For source-backed entry details, use the [Carlsberg Group theme proposal](./themes/carlsberg-group/THEME.md),
+[AiD Modern theme proposal](./themes/aid-modern/THEME.md), [shared component contract](./docs/COMPONENT-ARCHITECTURE.md)
+and [token architecture](./docs/TOKEN-ARCHITECTURE.md).
 
-```
-data/raw/
-```
-
-Necessary files:
-
-- ...
-
----
-
-# Title
-
-## Goal
-
-Goal of the project
-
-## Data
-
-...
-
-## Metodologia
-
-- Model: 
-- Sazonalidade: 12 meses
-- Modelação individual por centro
-- Comparação com baseline e SARIMA
-
-## Validação
-
-Backtesting one-step-ahead:
-
-- Treino até penúltimo mês
-- Previsão do último mês observado
-
-### Metrics
-
-- MAE  
-- RMSE  
-- WAPE  
-
-Erro médio observado: **~2–3% do volume mensal por centro**
-
-## Outputs
-
-- `forecast_monthly_all_centers.parquet`
-- Gráficos histórico vs previsão
-- Métricas agregadas por centro
-
-## Execution
-
-```bash
-python src/models_monthly/backtest_all_centers.py
+```html
+<html data-theme="aid-modern" data-mode="light">
+  <head><link rel="stylesheet" href="aid-modern.css"></head>
+  <body>
+    <button style="background:var(--ds-role-action-primary-background);
+                   color:var(--ds-role-action-primary-foreground)">
+      Continue
+    </button>
+  </body>
+</html>
 ```
 
----
+`tokens.css` at the repository root is the canonical editable source; there is
+no `themes/tokens.css`. It layers:
 
-...
+1. Shared `--ds-foundation-*` candidates.
+2. Theme-specific `--ds-palette-*` values.
+3. Semantic `--ds-role-*` mappings.
+4. Existing `--ds-*` aliases for compatibility.
 
----
+Theme-specific optional extensions (chart/domain tags and display/shadow
+recipes) are not automatically shared component contracts. The
+[canonical token architecture](./docs/TOKEN-ARCHITECTURE.md) documents source
+authority, exact token status, mappings, conflicts, migration and guidance for
+AI coding agents. The [shared component architecture](./docs/COMPONENT-ARCHITECTURE.md)
+defines the proposed cross-theme behavior, anatomy, accessibility and token
+contract; it does not claim that a component library has been implemented.
+See the [Group proposal](./themes/carlsberg-group/THEME.md) and
+[AiD Modern proposal](./themes/aid-modern/THEME.md) for detailed evidence.
 
-# Performance comparison
+Montserrat is the required family, but the CSS font stack does not bundle font
+files or establish licensing, numeric weights or glyph coverage. Provide
+approved fonts through the consuming application's licensed hosting strategy.
 
-| Granularidade | Horizonte | WAPE Médio | Utilização |
-|--------------|------------|------------|------------|
-| Mensal       | 12 meses   | ~2–3%      | Estratégico |
-| Semanal      | 2 meses    | ~6%        | Tático |
-| Diário       | 2 semanas  | ~12–13%    | Operacional |
+## Legacy exports
 
-A granularidade diária apresenta maior volatilidade, mas mantém erro controlado para suporte a decisões de curto prazo.
+| Compatibility theme | File | Supported legacy attribute |
+| --- | --- | --- |
+| Carlsberg AiD system | [`aid.css`](./themes/aid.css) | `data-theme="aid"` |
+| Malty Global | [`malty.css`](./themes/malty.css) | `data-theme="malty"` |
+| Carlsberg Global | [`carlsberg-global.css`](./themes/carlsberg-global.css) | `data-theme="carlsberg-global"`; aliases `carlsberg` and `carlsberg-group` |
 
----
+The legacy AiD export also responds to `aid-modern`; the Group export also
+responds to `carlsberg-group`, `carlsberg-global` and `carlsberg`. Existing
+files and selectors are preserved. A future alias removal requires a separate
+compatibility decision. The standalone exports include shared tokens; use
+[`tokens.css`](./tokens.css) when one stylesheet must support both official and
+legacy identifiers.
 
-# Dependencies
+## Maintain token files
 
-- Python 3.10+
-- pandas
-- numpy
-- scikit-learn
-- statsmodels
-- matplotlib
-- pyarrow (para Parquet)
+Edit [`tokens.css`](./tokens.css), then run:
 
-Instalação recomendada:
-
-```bash
-pip install -r requirements.txt
+```sh
+node scripts/generate-theme-tokens.cjs
+node scripts/generate-theme-tokens.cjs --check
+node --test tests/*.test.cjs
 ```
 
----
+Generated files must not be hand-edited. The generator produces the two
+official exports plus the three preserved legacy exports.
 
-# Limitations
+## Application theme previews
 
-- Modelo univariado no nível mensal
-- Eventos operacionais extraordinários não estruturados não são diretamente previsíveis
-- Dependência da qualidade e consistência dos registos históricos
-- Sensibilidade do modelo diário a dias atípicos (ex.: encerramentos excecionais)
+The catalogue continues to preview Connected Worker and Portfolio Hub from
+[`connected-worker.css`](./themes/connected-worker.css) and
+[`portfolio-hub.css`](./themes/portfolio-hub.css). These are application
+stylesheets requiring Tailwind compilation, not standalone theme exports.
+[`app-theme-previews.css`](./app-theme-previews.css) is generated by a separate
+adapter that maps application variables to existing catalogue specimens; it
+does not reproduce all application components.
 
----
+After editing either application stylesheet, run and verify:
 
-# Future evolution
+```sh
+node scripts/generate-app-theme-previews.cjs
+node scripts/generate-app-theme-previews.cjs --check
+```
 
-- Integração de variáveis exógenas adicionais (campanhas, capacidade, encerramentos programados)
-- Monitorização automática de drift
-- API para consulta interativa por centro
-- Automação de pipelines de treino e forecast
+The catalogue adds official theme options/downloads while retaining legacy and
+application-reference options. Its preview selector does not change any other
+application. No component library or runtime selector is installed by these
+token exports.
 
----
+## Source and validation limits
 
-# Conclusion
-
-O projeto demonstra robustez na previsão multi-nível da procura, permitindo transformar dados históricos em suporte estruturado à decisão estratégica, tática e operacional.
+- Malty 3.0 owns current shared foundations and all current color values.
+  Exact Figma variable values remain to be verified; existing hex values are
+  not proof of Malty 3.0 conformance.
+- The Carlsberg Digital Style Guide/UI Kit supplies conditional non-colour
+  candidates; its older colors are not used as current palette authority.
+- Group and AiD Modern each have source-backed proposals and token status
+  markers. M3 mappings, semantic pairs and design/accessibility approvals remain
+  pending.
+- Theme previews and tests validate token generation/contract integrity, not
+  color contrast, full browser behavior, font rendering or accessibility
+  conformance. Validate these in consuming applications before production use.

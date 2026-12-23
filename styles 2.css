@@ -1,0 +1,293 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CarlShare design system.
+ * Palette: dark green #00321E, green #17B169, blue #1E64AA,
+ * light blue #46A5B9, gold #B49132 on white / light-grey surfaces.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  /* Original CarlShare fonts; Noto Sans fills any letters they lack
+     (Greek, Cyrillic, Vietnamese accents, Chinese) so every language renders. */
+  --font-display: "Sora", "Noto Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", "Noto Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--app-accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-leaf: var(--leaf);
+  --color-leaf-foreground: var(--leaf-foreground);
+  --color-ocean: var(--ocean);
+  --color-ocean-foreground: var(--ocean-foreground);
+  --color-sky: var(--sky);
+  --color-sky-foreground: var(--sky-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-surface: var(--surface);
+  --color-chart-1: var(--leaf);
+  --color-chart-2: var(--ocean);
+  --color-chart-3: var(--sky);
+  --color-chart-4: var(--gold);
+  --color-chart-5: var(--brand);
+  /* Flat Carlsberg look: hairline at rest, small lift on hover (design-system elevations). */
+  --shadow-card: var(--elev-1);
+  --shadow-lift: var(--elev-2);
+}
+
+:root {
+  --radius: 0.75rem;
+  --app-font-display: "Sora", "Noto Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+
+  --brand: var(--cb-green); /* #00321E */
+  --brand-foreground: oklch(0.99 0.005 150);
+  --leaf: var(--cb-light-green); /* #17B169 */
+  --leaf-foreground: oklch(0.2 0.05 165);
+  --ocean: var(--cb-blue); /* #1E64AA */
+  --ocean-foreground: oklch(0.99 0.005 250);
+  --sky: var(--cb-light-blue); /* #46A5B9 */
+  --sky-foreground: oklch(0.24 0.04 214);
+  --gold: var(--cb-golden); /* #B49132 */
+  --gold-foreground: oklch(0.24 0.04 89);
+
+  --background: var(--cb-surface);
+  --surface: var(--cb-surface);
+  --foreground: var(--cb-ink);
+  --card: var(--cb-white);
+  --card-foreground: var(--cb-ink);
+  --popover: var(--cb-white);
+  --popover-foreground: var(--cb-ink);
+  --primary: var(--cb-green);
+  --primary-foreground: var(--cb-white);
+  --secondary: var(--cb-surface-2);
+  --secondary-foreground: var(--cb-green);
+  --muted: var(--cb-surface);
+  --muted-foreground: var(--cb-ink-3);
+  --app-accent: var(--cb-surface-2);
+  --accent-foreground: var(--cb-green);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.99 0.005 27);
+  --border: var(--cb-line);
+  --input: var(--cb-line);
+  --ring: var(--cb-green);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--app-font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Dark mode: same roles, tuned for contrast on deep green-grey surfaces. */
+.dark {
+  color-scheme: dark;
+  --brand: var(--cb-light-green);
+  --brand-foreground: var(--cb-green);
+  --leaf: oklch(0.74 0.15 158);
+  --leaf-foreground: oklch(0.18 0.04 165);
+  --ocean: oklch(0.72 0.11 254);
+  --ocean-foreground: oklch(0.18 0.03 254);
+  --sky: oklch(0.77 0.08 214);
+  --sky-foreground: oklch(0.18 0.03 214);
+  --gold: oklch(0.8 0.1 89);
+  --gold-foreground: oklch(0.2 0.03 89);
+  --background: oklch(0.17 0.012 165);
+  --surface: oklch(0.21 0.014 165);
+  --foreground: oklch(0.94 0.008 165);
+  --card: oklch(0.21 0.014 165);
+  --card-foreground: oklch(0.94 0.008 165);
+  --popover: oklch(0.23 0.014 165);
+  --popover-foreground: oklch(0.94 0.008 165);
+  --primary: var(--cb-light-green);
+  --primary-foreground: var(--cb-green);
+  --secondary: var(--cb-green-hover);
+  --secondary-foreground: var(--cb-white);
+  --muted: oklch(0.25 0.012 165);
+  --muted-foreground: oklch(0.75 0.012 165);
+  --app-accent: var(--cb-green);
+  --accent-foreground: var(--cb-white);
+  --destructive: oklch(0.66 0.19 27);
+  --destructive-foreground: oklch(0.98 0.005 27);
+  --border: oklch(0.32 0.012 165);
+  --input: oklch(0.34 0.012 165);
+  --ring: var(--cb-light-green);
+}
+
+/* The design system's base body rule loads later; keep the app's own
+   surface and text colours, and Light body text, with higher specificity. */
+html body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+
+/* Only one fixed mobile navigation surface may be visible at a time. */
+@media (max-width: 63.999rem) {
+  body:has([data-mobile-action-bar]) [data-mobile-bottom-nav] {
+    display: none;
+  }
+}
+
+/* A bottom bar consumes too much of a short landscape viewport; use the menu instead. */
+@media (max-width: 63.999rem) and (max-height: 28rem) {
+  [data-mobile-bottom-nav] {
+    display: none;
+  }
+
+  [data-short-mobile-primary] {
+    display: contents;
+  }
+
+  main:has(+ [data-mobile-bottom-nav]) {
+    padding-bottom: 0;
+  }
+}
+
+/* Flat Carlsberg Green: the brand allows no gradients on plain surfaces. */
+@utility brand-gradient {
+  background: var(--cb-green);
+  --brand-foreground: var(--cb-white);
+}
+
+/* Flat brand colour per function, no gradients (Carlsberg rule). */
+@utility cover-placeholder {
+  background: var(--tone-base, var(--brand));
+}
+
+/* Function colour tones: muted, on-brand, all dark enough for light text. */
+@utility tone-green { --tone-base: var(--cb-green); --tone-chip: var(--cb-green); }
+@utility tone-teal { --tone-base: var(--cb-green-hover); --tone-chip: var(--cb-green-hover); }
+@utility tone-navy { --tone-base: var(--cb-blue); --tone-chip: var(--cb-blue); }
+@utility tone-burgundy { --tone-base: var(--cb-bordeaux); --tone-chip: var(--cb-bordeaux); }
+@utility tone-amber { --tone-base: var(--cb-golden); --tone-chip: var(--cb-golden); }
+@utility tone-plum { --tone-base: var(--cb-bordeaux); --tone-chip: var(--cb-bordeaux); }
+@utility tone-slate { --tone-base: var(--cb-ink-2); --tone-chip: var(--cb-ink-2); }
+@utility tone-olive { --tone-base: var(--cb-ink-3); --tone-chip: var(--cb-ink-3); }
+@utility tone-copper { --tone-base: var(--cb-golden); --tone-chip: var(--cb-golden); }
+@utility tone-ocean { --tone-base: var(--cb-blue); --tone-chip: var(--cb-blue); }
+
+/* Small coloured dot / swatch using the active tone. */
+@utility tone-dot { background-color: var(--tone-chip, var(--brand)); }
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Home side column: its own quiet scrollbar, shown only on hover or keyboard focus. */
+@utility side-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--border) transparent;
+  }
+}
+
+/* Accessibility preferences (applied to <html> from Settings). */
+html.text-size-large {
+  font-size: 112.5%;
+}
+html.text-size-larger {
+  font-size: 125%;
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.high-contrast {
+  --muted-foreground: oklch(0.32 0.03 165);
+  --border: oklch(0.55 0.02 165);
+  --input: oklch(0.55 0.02 165);
+  --ring: oklch(0.45 0.15 250);
+}
+html.high-contrast a,
+html.high-contrast button {
+  text-decoration-thickness: 2px;
+}
+
+/* Practice export → Print: show only the print view while the dialog is open. */
+@media print {
+  html.export-printing body > *:not(#export-print-root) {
+    display: none !important;
+  }
+  html.export-printing #export-print-root {
+    display: block !important;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
+
+/* Top bar in Carlsberg Green: re-point the app's colour roles to the brand's on-green tokens inside it. */
+.app-topbar {
+  background: var(--cb-green);
+  color: var(--fg-on-green);
+  --foreground: var(--fg-on-green);
+  --muted-foreground: var(--fg-on-green-2);
+  --muted: var(--cb-green-hover);
+  --app-accent: var(--cb-green-hover);
+  --accent-foreground: var(--fg-on-green);
+  --secondary: var(--cb-green-hover);
+  --secondary-foreground: var(--fg-on-green);
+  --primary: var(--cb-white);
+  --primary-foreground: var(--cb-green);
+  --brand-foreground: var(--cb-white);
+  --border: var(--border-on-green);
+  --ring: var(--cb-white);
+}
+
+/* Reserve the scrollbar space on every page so content and the top bar never shift sideways when switching between short and long pages. */
+html {
+  scrollbar-gutter: stable;
+}

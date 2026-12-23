@@ -1,0 +1,143 @@
+/* Generated from tokens.css. Run node scripts/generate-theme-tokens.cjs to update. */
+[data-theme="carlsberg-group"],
+[data-theme="carlsberg-global"],
+[data-theme="carlsberg"] {
+  --ds-palette-green: #00321e;
+  --ds-palette-white: #ffffff;
+  --ds-palette-light-green: #17b169;
+  --ds-palette-light-blue: #46a5b9;
+  --ds-palette-golden: #b49132;
+  --ds-palette-sun-yellow: #ffb400;
+  --ds-palette-bordeaux: #78283a;
+  --ds-palette-dusty-pink: #f5a596;
+  --ds-palette-blue: #1e64aa;
+  --ds-palette-green-hover: #0b4a2d;
+  --ds-palette-ink: #0c1a14;
+  --ds-palette-ink-muted: #2e4a3c;
+  --ds-palette-ink-subtle: #5b7167;
+  --ds-palette-canvas: #f4f5f3;
+  --ds-palette-surface: #ffffff;
+  --ds-palette-surface-muted: #eaece8;
+  --ds-palette-border: #b7c5bc;
+  --ds-palette-focus: #1e64aa;
+  --ds-palette-inverse-text: #ffffff;
+  --ds-palette-success: #12673e;
+  --ds-palette-success-soft: #d7f3e3;
+  --ds-palette-warning: #6a4c00;
+  --ds-palette-warning-soft: #fff1c8;
+  --ds-palette-danger: #932a35;
+  --ds-palette-danger-soft: #fde4e4;
+
+  --ds-role-page-background: var(--ds-palette-canvas);
+  --ds-role-surface-raised: var(--ds-palette-surface);
+  --ds-role-surface-subtle: var(--ds-palette-surface-muted);
+  --ds-role-text-primary: var(--ds-palette-ink);
+  --ds-role-text-secondary: var(--ds-palette-ink-muted);
+  --ds-role-border-default: var(--ds-palette-border);
+  --ds-role-border-control: var(--ds-palette-border);
+  --ds-role-action-primary-background: var(--ds-palette-green);
+  --ds-role-action-primary-foreground: var(--ds-palette-white);
+  --ds-role-action-primary-hover: var(--ds-palette-green-hover);
+  --ds-role-focus-indicator: var(--ds-palette-focus);
+  --ds-role-field-background: var(--ds-palette-surface-muted);
+  --ds-role-popup-background: var(--ds-palette-surface-muted);
+  --ds-role-popup-foreground: var(--ds-palette-ink);
+  --ds-role-state-hover: var(--ds-palette-surface-muted);
+  --ds-role-state-selected: var(--ds-palette-surface-muted);
+  --ds-role-navigation-background: var(--ds-palette-green);
+  --ds-role-navigation-foreground: var(--ds-palette-white);
+  --ds-role-success: var(--ds-palette-success);
+  --ds-role-success-background: var(--ds-palette-success-soft);
+  --ds-role-warning: var(--ds-palette-warning);
+  --ds-role-warning-background: var(--ds-palette-warning-soft);
+  --ds-role-error: var(--ds-palette-danger);
+  --ds-role-error-background: var(--ds-palette-danger-soft);
+  --ds-font: var(--ds-foundation-font-family);
+  --ds-heading-font: var(--ds-foundation-font-family);
+  --ds-radius-control: 4px;
+  --ds-radius-card: 12px;
+  color-scheme: light;
+
+  
+  --ds-bg: var(--ds-role-page-background);
+  --ds-surface: var(--ds-role-surface-raised);
+  --ds-surface-muted: var(--ds-role-surface-subtle);
+  --ds-text: var(--ds-role-text-primary);
+  --ds-text-muted: var(--ds-role-text-secondary);
+  --ds-border: var(--ds-role-border-default);
+  --ds-primary: var(--ds-role-action-primary-background);
+  --ds-on-primary: var(--ds-role-action-primary-foreground);
+  --ds-primary-hover: var(--ds-role-action-primary-hover);
+  --ds-focus: var(--ds-role-focus-indicator);
+  --ds-success: var(--ds-role-success);
+  --ds-success-bg: var(--ds-role-success-background);
+  --ds-warning: var(--ds-role-warning);
+  --ds-warning-bg: var(--ds-role-warning-background);
+  --ds-danger: var(--ds-role-error);
+  --ds-danger-bg: var(--ds-role-error-background);
+  --ds-chart-1: var(--ds-palette-light-green);
+  --ds-chart-2: var(--ds-palette-blue);
+  --ds-chart-3: var(--ds-palette-golden);
+  --ds-brand-green: var(--ds-palette-green);
+  --ds-brand-white: var(--ds-palette-white);
+  --ds-brand-light-green: var(--ds-palette-light-green);
+  --ds-brand-light-blue: var(--ds-palette-light-blue);
+  --ds-brand-golden: var(--ds-palette-golden);
+  --ds-brand-sun-yellow: var(--ds-palette-sun-yellow);
+  --ds-brand-bordeaux: var(--ds-palette-bordeaux);
+  --ds-brand-dusty-pink: var(--ds-palette-dusty-pink);
+  --ds-brand-blue: var(--ds-palette-blue);
+  --ds-group-display-size: clamp(44px, 6vw, 96px);
+  --ds-group-display-line-height: .86;
+  --ds-group-display-spacing: -.02em;
+  --ds-group-shadow: 0 4px 14px rgb(0 50 30 / 10%);
+  --ds-group-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+[data-theme] {
+  --ds-foundation-font-family: "Montserrat", system-ui, sans-serif;
+  --ds-foundation-space-unit: 8px;
+  --ds-foundation-space-exceptional: 4px;
+  --ds-foundation-grid-columns-mobile: 4;
+  --ds-foundation-grid-columns-tablet: 8;
+  --ds-foundation-grid-columns-desktop: 12;
+  --ds-foundation-grid-gutter-mobile: 16px;
+  --ds-foundation-grid-gutter-tablet: 24px;
+  --ds-foundation-grid-gutter-desktop: 32px;
+  --ds-foundation-control-height-s: 32px;
+  --ds-foundation-control-height-m: 40px;
+  --ds-foundation-control-height-l: 48px;
+  --ds-foundation-control-height-xl: 56px;
+  --ds-foundation-table-row-condensed: 48px;
+  --ds-foundation-table-row-comfortable: 56px;
+  --ds-foundation-table-row-descriptive: 64px;
+  --ds-foundation-topbar-height: 80px;
+  --ds-foundation-icon-canvas: 24px;
+  --ds-foundation-icon-stroke: 2px;
+  --ds-foundation-icon-corner-radius: 2px;
+  --ds-foundation-chart-line-width: 1px;
+
+  
+  --ds-status-theme-mapping: "proposal";
+  --ds-status-foundation-sizing: "guide-candidate-m3-pending";
+  --ds-status-foundation-type: "montserrat-required-scale-pending";
+  --ds-status-foundation-responsive: "breakpoints-pending";
+  --ds-status-foundation-shape: "pending";
+  --ds-status-foundation-elevation: "pending";
+  --ds-status-foundation-motion: "pending";
+  --ds-status-colours: "legacy-values-unapproved";
+  --ds-status-semantic-mappings: "proposed-unapproved";
+  --ds-status-mode-support: "legacy-implementation-only";
+
+  
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+  --ds-content-width: 1280px;
+  --ds-duration: 180ms;
+}
