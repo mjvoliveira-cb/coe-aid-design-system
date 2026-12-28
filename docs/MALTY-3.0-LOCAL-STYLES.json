@@ -1,0 +1,2276 @@
+{
+  "source": {
+    "fileKey": "364pOAA9SI9kB856FKhdHH",
+    "extractedAt": "2026-12-28",
+    "method": "Figma MCP use_figma local text, effect and paint style APIs",
+    "fileRevision": null,
+    "responseSha256": "310dc504ada3102c901db1ce6295eece168bd62936115d3abbaab6b730d70468"
+  },
+  "limitations": [
+    "Local styles only; remote library styles and node-specific overrides not inventoried.",
+    "Properties are the selected fields returned by this query, not complete style metadata.",
+    "Source evidence is not adoption approval."
+  ],
+  "styles": {
+    "text": [
+      {
+        "id": "S:36d3f77c513ec1d0205755946213b7eec8d2ee1c,",
+        "name": "text/regular/2xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 10,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:6d183ee227bfffafc67f591c33a1b49d26f4cee0,",
+        "name": "text/regular/xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 11,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:929c4644ea4a82ad19ba60203c02f334b9507b12,",
+        "name": "text/regular/sm",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:91faaed274253fb47bd5d29cd04e7f5ecc0b699d,",
+        "name": "text/regular/md",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:9741b7f223d6781614a661a3a055d11561ada4f6,",
+        "name": "text/semibold/2xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 10,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:2e08d61813301396844f35dfed0ffe9087fb6b5d,",
+        "name": "text/semibold/xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 11,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:05ea687a812e8891060454eba832c8c2fd6e059d,",
+        "name": "text/semibold/sm",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:ae32da52247e55991bbe88957ab1516b6887399d,",
+        "name": "text/semibold/md",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:a0d12b4f5366007ee7e2f173d6e73409ccb56a1c,",
+        "name": "text/bold/2xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 10,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:1ce0a6ae241d71cf6af6449d35d6a37f92ce52e3,",
+        "name": "text/bold/xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 11,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:9d7f2d8ecfef42d42a860cb86516ef8709431d85,",
+        "name": "text/bold/sm",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:35481c371ea5cc669808c3b37ced5a88e477ca26,",
+        "name": "text/bold/md",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:982f2322fa6dcb52f64197bcecf2d049f84be19e,",
+        "name": "headline/regular/lg",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 16,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:076f4c35885339e7a87c21dc944c1eab8b9b0294,",
+        "name": "headline/regular/xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 20,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 26
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:ce56c1f946698425064a9b8a1a0e09753a9495f4,",
+        "name": "headline/regular/2xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 24,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 28
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:f908fdc50621d4b277c7563b3e510868de8bc5d2,",
+        "name": "headline/regular/3xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 28,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 36
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:b22e069c9726871d82db720987e2b718c361e1cf,",
+        "name": "headline/regular/4xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 32,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 40
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:8ad8a2db5d80d85b5b1fa87f26a332f6bedbf09d,",
+        "name": "headline/semibold/lg",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 16,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:7fffe0eb41588ee6cefabcff3f56fc47d72a2a07,",
+        "name": "headline/semibold/xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 20,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 26
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:043fcfd3f7a7a9767c716012bd320c0383cf3b10,",
+        "name": "headline/semibold/2xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 24,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 28
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:2bb631ef03116b9d01b53052e8b1b3e08f2f97bb,",
+        "name": "headline/semibold/3xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 28,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 36
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:13386ce7c3835e80d4e584b9bd187883965cee76,",
+        "name": "headline/semibold/4xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 32,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 40
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:5aa6ad27c8338dfc81e6164289a6747c07876b0f,",
+        "name": "headline/bold/lg",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 16,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:306b76c56edb53c2fd05f328266f580690d3849b,",
+        "name": "headline/bold/xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 20,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 26
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:415da262ca0f435c3bbbbd68b0ce1f5d2448dddc,",
+        "name": "headline/bold/2xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 24,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 28
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:803278d662548bee0d9f98f28afe159083188b41,",
+        "name": "headline/bold/3xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 28,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 36
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:161fbc94495f48092bb66c83799ab116ff433ac8,",
+        "name": "headline/bold/4xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 32,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 40
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:a989471176d48033eab22f7779f0bb3233a4eb77,",
+        "name": "headline/black/lg",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 16,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:32b5d7712205795c2305f82a39bfe7886cd3bdb1,",
+        "name": "headline/black/xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 20,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 26
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:abd86ad0959f25758a78da4cd560176e689f6db8,",
+        "name": "headline/black/2xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 24,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 28
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:40414a6431d5fe3af2c518a7def32171ec4ff2d9,",
+        "name": "headline/black/3xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 28,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 36
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:c06047b0f01168ca1dfb6e70c05fa148fc2a37c5,",
+        "name": "headline/black/4xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 32,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 40
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:e7f9354b579c90b83ea98fac3403affbf982e34a,",
+        "name": "display/regular/5xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 36,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 44
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:58ffc91cdba9602698df4fbbb9836d54d9bc3ea8,",
+        "name": "display/regular/6xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 40,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 52
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:9a749d039598315339f299a10304fc35c0fa0ebe,",
+        "name": "display/regular/7xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 44,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 56
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:9b84c1b54abfc271709ec37b989823bb6d5f151e,",
+        "name": "display/semibold/5xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 36,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 44
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:36409c940f69dc7c8b6fa118dd331cfd581afbac,",
+        "name": "display/semibold/6xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 40,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 52
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:485ab8c5ed4c797b0471f205654d60cc8bd47865,",
+        "name": "display/semibold/7xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 44,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 56
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:49c7794bbc648f4bf61971a261cff474b1f52d07,",
+        "name": "display/bold/5xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 36,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 44
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:d231ed2b7df2cfe87373d924226328bd4d6f585d,",
+        "name": "display/bold/6xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 40,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 52
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:4d80a6fbc538df7f7582a1bb2e6089fe71b53904,",
+        "name": "display/bold/7xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700
+          }
+        },
+        "fontSize": 44,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 56
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:372542137d82ba464bf1fc0c37159e0740f8b9e4,",
+        "name": "display/black/5xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 36,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 44
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:008043d25d8a4cf9cda7d5f3f917cf5743f439f0,",
+        "name": "display/black/6xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 40,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 52
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:7f3d4fe294005d141d90bb3aa84991d3394c33cb,",
+        "name": "display/black/7xl",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Black",
+          "variationSettings": {
+            "wght": 900
+          }
+        },
+        "fontSize": 44,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 56
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE"
+      },
+      {
+        "id": "S:784ec65d3375ef544d021e78cb0765230763615d,",
+        "name": "actions/regular/xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 11,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      {
+        "id": "S:69e7e0bcd1f8004aca5aa480b77b424634b5dd80,",
+        "name": "actions/regular/sm",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      {
+        "id": "S:18b0e4ed8d15caf403012b0bc82bbf3ea1a7d72b,",
+        "name": "actions/regular/md",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      {
+        "id": "S:329ae5223261c5d3fe4301edb7fdaeda0828a7b0,",
+        "name": "actions/semibold/xs",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 11,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 14
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      {
+        "id": "S:387263a3702e8fd1b02e4e639b93b09b13655971,",
+        "name": "actions/semibold/sm",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      {
+        "id": "S:fb74a2ce4be648bbb880014888cca82a69d5f9ad,",
+        "name": "actions/semibold/md",
+        "fontName": {
+          "family": "Montserrat",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "paragraphIndent": 0,
+        "paragraphSpacing": 6,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      }
+    ],
+    "effects": [
+      {
+        "id": "S:9def5412a811a7f86c445299aa1fd3e85faeae0c,",
+        "name": "shadow/dark",
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 6,
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2319:32652"
+              },
+              "spread": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:524"
+              },
+              "offsetX": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:524"
+              },
+              "offsetY": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:526"
+              },
+              "radius": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:532"
+              }
+            },
+            "color": {
+              "r": 0.07450980693101883,
+              "g": 0.13725490868091583,
+              "b": 0.12941177189350128,
+              "a": 0.20000000298023224
+            },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "spread": 0,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": false
+          }
+        ]
+      },
+      {
+        "id": "S:a5aaa0ebecadf93bfc08b4299078b29f5fbca054,",
+        "name": "shadow/light",
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 16,
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2316:1048"
+              },
+              "offsetX": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:524"
+              },
+              "offsetY": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:532"
+              },
+              "radius": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2302:1019"
+              }
+            },
+            "color": {
+              "r": 0.07450980693101883,
+              "g": 0.13725490868091583,
+              "b": 0.12941177189350128,
+              "a": 0.10000000149011612
+            },
+            "offset": {
+              "x": 0,
+              "y": 6
+            },
+            "spread": 0,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": false
+          }
+        ]
+      },
+      {
+        "id": "S:bb0572c9677bc67a054117a441573b0fbd3aa9e8,",
+        "name": "browser styles/element focus",
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 6,
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:469"
+              },
+              "spread": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:544"
+              },
+              "radius": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:532"
+              }
+            },
+            "color": {
+              "r": 0.1568627506494522,
+              "g": 0.48627451062202454,
+              "b": 0.8980392217636108,
+              "a": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "spread": 20,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": false
+          },
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 2,
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2349:40396"
+              },
+              "spread": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2302:1020"
+              },
+              "radius": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:2183:526"
+              }
+            },
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "spread": 18,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": false
+          }
+        ]
+      }
+    ],
+    "paint": [
+      {
+        "id": "S:d893f8f88ef8566ea6cd57e17a9e1bc85acfe7f7,",
+        "name": "gradient/light/top-bottom",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.8666666746139526,
+                  "g": 0.8823529481887817,
+                  "b": 0.8784313797950745,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1043"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.9372549057006836,
+                  "g": 0.9450980424880981,
+                  "b": 0.9450980424880981,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1042"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:416db344f7468fc2a3ede0e80b9268f2e154f540,",
+        "name": "gradient/light/bottom-top",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9372549057006836,
+                  "g": 0.9450980424880981,
+                  "b": 0.9450980424880981,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1042"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.8666666746139526,
+                  "g": 0.8823529481887817,
+                  "b": 0.8784313797950745,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1043"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:d7f4b9732be5f78be99f187f1dcb565f415e1916,",
+        "name": "gradient/light/left-right",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9372549057006836,
+                  "g": 0.9450980424880981,
+                  "b": 0.9450980424880981,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1042"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.8666666746139526,
+                  "g": 0.8823529481887817,
+                  "b": 0.8784313797950745,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1043"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ],
+              [
+                -6.123234262925839e-17,
+                -1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:18bb6e563857f3029b725f14f976eee5329eef55,",
+        "name": "gradient/light/right-left",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9372549057006836,
+                  "g": 0.9450980424880981,
+                  "b": 0.9450980424880981,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1042"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.8666666746139526,
+                  "g": 0.8823529481887817,
+                  "b": 0.8784313797950745,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2316:1043"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                1,
+                -6.123234262925839e-17,
+                -4.586261481095185e-16
+              ],
+              [
+                6.123234262925839e-17,
+                1,
+                -5.551115123125783e-16
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:f245279348617f0c4acda91fd099031b71b10cdf,",
+        "name": "gradient/dark/top-bottom",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.13725490868091583,
+                  "g": 0.23529411852359772,
+                  "b": 0.2235294133424759,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:990"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:989"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:a6f5e98104f92b9356b2b7c313bfd72cc34e4fce,",
+        "name": "gradient/dark/bottom-top",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:989"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.13725490868091583,
+                  "g": 0.23529411852359772,
+                  "b": 0.2235294133424759,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:990"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:d8118b52430949a28f9df692ff748cb821ebc886,",
+        "name": "gradient/dark/left-right",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:989"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.13725490868091583,
+                  "g": 0.23529411852359772,
+                  "b": 0.2235294133424759,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:990"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ],
+              [
+                -6.123234262925839e-17,
+                -1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:61bffac2e901cca21dcae6eeb52ed2df7a85046b,",
+        "name": "gradient/dark/right-left",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:989"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.13725490868091583,
+                  "g": 0.23529411852359772,
+                  "b": 0.2235294133424759,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:2318:990"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                1,
+                -6.123234262925839e-17,
+                -4.586261481095185e-16
+              ],
+              [
+                6.123234262925839e-17,
+                1,
+                -5.551115123125783e-16
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:62f5ce41a1ef4c6f527d6073271b30b5de0b6134,",
+        "name": "gradient/primary/top-bottom",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.16862745583057404,
+                  "g": 0.21176470816135406,
+                  "b": 0.2078431397676468,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13466"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13465"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:45e66362c5f7dee25fc88ef66ecba3ee95411af1,",
+        "name": "gradient/primary/bottom-top",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.16862745583057404,
+                  "g": 0.21176470816135406,
+                  "b": 0.2078431397676468,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13466"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13465"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                -6.123234262925839e-17,
+                -1,
+                1
+              ],
+              [
+                1,
+                -6.123234262925839e-17,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:8800259f257eb8ab94356e42c1f707089edaec5a,",
+        "name": "gradient/primary/left-right",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13465"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.16862745583057404,
+                  "g": 0.21176470816135406,
+                  "b": 0.2078431397676468,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13466"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ],
+              [
+                -6.123234262925839e-17,
+                -1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:9821568ecfeec4937acb5c83d41ca669ef6d3dae,",
+        "name": "gradient/primary/right-left",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.24705882370471954,
+                  "g": 0.3333333432674408,
+                  "b": 0.32156863808631897,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13465"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.16862745583057404,
+                  "g": 0.21176470816135406,
+                  "b": 0.2078431397676468,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13466"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                1,
+                -6.123234262925839e-17,
+                -5.835682723898561e-16
+              ],
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:9bc3f0e752252ddad4bc68c7c41af40482a88eb8,",
+        "name": "gradient/secondary/top-bottom",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.8156862854957581,
+                  "g": 0.8392156958580017,
+                  "b": 0.8352941274642944,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13469"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.9041267037391663,
+                  "g": 0.9042370915412903,
+                  "b": 0.9042187333106995,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13468"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                -6.123234262925839e-17,
+                -1,
+                1
+              ],
+              [
+                1,
+                -6.123234262925839e-17,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:ae7264fafa8d3f9ead1b47c729eec41906554a9b,",
+        "name": "gradient/secondary/bottom-top",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.8156862854957581,
+                  "g": 0.8392156958580017,
+                  "b": 0.8352941274642944,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13469"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.9041267037391663,
+                  "g": 0.9042370915412903,
+                  "b": 0.9042187333106995,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13468"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:6f2ae8057edcc41df9cc59232c71543bcda17ac6,",
+        "name": "gradient/secondary/left-right",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9041267037391663,
+                  "g": 0.9042370915412903,
+                  "b": 0.9042187333106995,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13468"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.8156862854957581,
+                  "g": 0.8392156958580017,
+                  "b": 0.8352941274642944,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13469"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ],
+              [
+                -6.123234262925839e-17,
+                -1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:1484b61fc29706e1e8e5e7100fbb9404c1ae425e,",
+        "name": "gradient/secondary/right-left",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9041267037391663,
+                  "g": 0.9042370915412903,
+                  "b": 0.9042187333106995,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13468"
+                  }
+                }
+              },
+              {
+                "color": {
+                  "r": 0.8156862854957581,
+                  "g": 0.8392156958580017,
+                  "b": 0.8352941274642944,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:4343:13469"
+                  }
+                }
+              }
+            ],
+            "gradientTransform": [
+              [
+                1,
+                -6.123234262925839e-17,
+                -6.306931092290267e-16
+              ],
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
