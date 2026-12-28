@@ -45,10 +45,6 @@ section { scroll-margin-top: 24px; padding: 32px 0 16px; border-top: 1px solid v
 code { font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
 .swatch code { color: var(--ds-text-muted); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-.success { background: var(--ds-success-bg); color: var(--ds-success); }
-.warning { background: var(--ds-warning-bg); color: var(--ds-warning); }
-.danger { background: var(--ds-danger-bg); color: var(--ds-danger); }
 .chart-key { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; }
 .chart-key i { width: 12px; height: 12px; background: var(--ds-chart-1); border-radius: 50%; }
 .chart-two i { background: var(--ds-chart-2); } .chart-three i { background: var(--ds-chart-3); }

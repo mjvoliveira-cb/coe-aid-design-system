@@ -1,8 +1,8 @@
 # Design-system catalogue architecture
 
 Status: proposed catalogue information architecture; stable structure and
-token/theme behavior are preserved, with Button and Input now backed by the
-initial React package
+token/theme behavior are preserved, with eight bounded entries backed by the
+React package
 Scope: catalogue navigation, entry metadata, source traceability and AI-agent
 consumption only. This document does not approve design values or implement
 production components.
@@ -16,11 +16,11 @@ application patterns. It is not itself a certification or a replacement for the
 or per-theme source specifications.
 
 `index.html`, `styles.css` and `main.js` retain the existing catalogue structure
-and preview controller. Button and Input mount the package exports from
-`src/catalogue/main.tsx`; other specimens retain their prior implementation.
-Do not introduce a second catalogue, duplicate the component registry, or move
-token ownership out of `tokens.css`. The canonical specifications live under
-`docs/`.
+and theme controller. Button, Input, Search, Select, Badge, Card, Dialog and
+Table mount the package exports from `src/catalogue/main.tsx`; unrelated
+specimens retain their prior implementation. Do not introduce a second
+catalogue, duplicate the component registry, or move token ownership out of
+`tokens.css`. The canonical specifications live under `docs/`.
 
 ## Information hierarchy
 
@@ -109,14 +109,14 @@ the root theme selector's validation scope is recorded explicitly. Add a
 separate JSON registry only if a consumer needs to query entries independently
 of the HTML; do not maintain duplicate metadata pre-emptively.
 
-Button and the labelled text Input use the React package exports and have
-bounded implementation metadata. Their tests do not approve their visual
-mappings or establish accessibility conformance. Other forms, tables, tags,
-panels and fixed-theme previews remain specimens; the dialog demonstrates
-only its native open/close path. These examples do not establish a complete
-component library or interaction contract. The global theme selector remains
-an interactive demonstration; its selection/appearance behavior is not
-approval of theme values or mode coverage.
+Button, labelled Input, Search, Select, Badge, Card, Dialog and Table entries
+use the React package exports and have bounded implementation metadata. Their
+tests do not approve visual mappings or establish accessibility conformance.
+Other forms, navigation and fixed-theme previews remain specimens; the global
+theme selector remains an interactive demonstration. These examples do not
+establish a complete component library, production readiness or theme approval.
+The badge's information variant uses neutral tokens because an information
+semantic role is not defined; Card elevation remains pending.
 
 ## Theme handling and comparison
 

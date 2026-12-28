@@ -1,7 +1,7 @@
 # Shared component architecture
 
 Date: 2026-12-22  
-Status: framework-neutral contract; initial React Button and Input adapter added in Step 9
+Status: framework-neutral contract; bounded React implementations for Button, Input, Search, Select, Badge, Card, Dialog and Table added in Step 10
 Extends: [Design system architecture](../DESIGN_SYSTEM_ARCHITECTURE.md) and [canonical token architecture](./TOKEN-ARCHITECTURE.md).
 
 ## 1. Purpose and scope
@@ -11,29 +11,31 @@ AiD Modern**. A theme may change an approved component's appearance through
 tokens; it must not change its anatomy, interaction, accessibility behavior,
 or application/business logic.
 
-This document remains the shared behavior and specification contract. Step 9
-adds a limited React implementation of Button and Input under `src/`; the
-remaining component recipes and implementations are not present. The initial
-implementations do not change canonical tokens or approve any design values.
+This document remains the shared behavior and specification contract. The
+React package implements bounded Button, Input, Search, Select, Badge, Card,
+Dialog and Table components under `src/`. These implementations do not change
+canonical tokens or approve any design values. Unimplemented behaviors and
+pending mappings remain governed by the contracts below.
 
 ## 2. Current state and evidence boundary
 
-- [`index.html`](../index.html) contains catalogue examples for panels, badges,
-  progress bars, tables, and fixed-theme patterns. Button and Input specimens
-  mount the actual public React components; other examples remain illustrative.
-  Some navigation/tab examples are non-interactive spans.
+- [`index.html`](../index.html) contains catalogue examples for foundations,
+  navigation, progress bars and fixed-theme patterns. Button, Input, Search,
+  Select, Badge, Card, Dialog and Table entries mount the actual public React
+  components; other examples remain illustrative. Some navigation/tab examples
+  are non-interactive spans.
 - [`styles.css`](../styles.css) defines catalogue styles directly and is not a
-  distributable component stylesheet. Namespaced Button and Input recipes live
-  in [`src/styles/components.css`](../src/styles/components.css).
+  distributable component stylesheet. Namespaced component recipes live in
+  [`src/styles/components.css`](../src/styles/components.css).
 - [`tokens.css`](../tokens.css) provides shared foundations, selected semantic
   roles, theme primitives and compatibility aliases. Colour and semantic
   mappings remain unapproved. No `--ds-component-*` token family exists yet.
 - [`themes/aid-modern.css`](../themes/aid-modern.css) and
   [`themes/carlsberg-group.css`](../themes/carlsberg-group.css) remain generated
   token exports. They do not include component behavior or recipes.
-- [`src/index.ts`](../src/index.ts) exports the initial Button and Input
-  components and their types. The package build emits ESM and declarations;
-  this limited adapter is not a complete or design-approved component library.
+- [`src/index.ts`](../src/index.ts) exports the eight bounded components and
+  their types. The package build emits ESM and declarations; this is not a
+  complete or design-approved component library.
 - [`app-theme-previews.css`](../app-theme-previews.css) is a limited adapter
   for app-token comparisons, not application components.
 - The Group and AiD Modern theme proposals contain component observations and

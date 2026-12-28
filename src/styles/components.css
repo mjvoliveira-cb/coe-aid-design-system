@@ -1,5 +1,6 @@
 .aid-ds-button,
-.aid-ds-input {
+.aid-ds-input,
+.aid-ds-select {
   box-sizing: border-box;
   font: inherit;
 }
@@ -45,6 +46,11 @@
   outline-offset: 3px;
 }
 
+.aid-ds-field .aid-ds-select:focus-visible {
+  outline: 3px solid var(--ds-role-focus-indicator);
+  outline-offset: 3px;
+}
+
 .aid-ds-button:disabled {
   cursor: not-allowed;
 }
@@ -63,7 +69,27 @@
   color: var(--ds-role-text-primary);
 }
 
+.aid-ds-field__label--visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .aid-ds-field .aid-ds-input {
+  inline-size: 100%;
+  min-block-size: var(--ds-foundation-control-height-m);
+  padding-block: var(--ds-space-2);
+  padding-inline: var(--ds-space-4);
+  border: 1px solid var(--ds-role-border-control);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-role-field-background);
+  color: var(--ds-role-text-primary);
+}
+
+.aid-ds-field .aid-ds-select {
   inline-size: 100%;
   min-block-size: var(--ds-foundation-control-height-m);
   padding-block: var(--ds-space-2);
@@ -87,6 +113,14 @@
   border-color: var(--ds-role-error);
 }
 
+.aid-ds-field .aid-ds-select:disabled {
+  cursor: not-allowed;
+}
+
+.aid-ds-field .aid-ds-select[aria-invalid="true"] {
+  border-color: var(--ds-role-error);
+}
+
 .aid-ds-field__helper {
   color: var(--ds-role-text-secondary);
 }
@@ -98,6 +132,114 @@
 .aid-ds-input-preview {
   display: grid;
   gap: var(--ds-space-4);
+}
+
+.aid-ds-badge {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  padding-block: var(--ds-space-1);
+  padding-inline: var(--ds-space-2);
+  border: 1px solid var(--ds-role-border-default);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-role-surface-subtle);
+  color: var(--ds-role-text-primary);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.aid-ds-badge--success {
+  border-color: var(--ds-role-success);
+  background-color: var(--ds-role-success-background);
+  color: var(--ds-role-success);
+}
+
+.aid-ds-badge--warning {
+  border-color: var(--ds-role-warning);
+  background-color: var(--ds-role-warning-background);
+  color: var(--ds-role-warning);
+}
+
+.aid-ds-badge--error {
+  border-color: var(--ds-role-error);
+  background-color: var(--ds-role-error-background);
+  color: var(--ds-role-error);
+}
+
+.aid-ds-card {
+  min-inline-size: 0;
+  padding: var(--ds-space-5);
+  border: 1px solid var(--ds-role-border-default);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-role-surface-raised);
+  color: var(--ds-role-text-primary);
+}
+
+.aid-ds-table-wrap {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ds-role-border-default);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-role-surface-raised);
+  color: var(--ds-role-text-primary);
+}
+
+.aid-ds-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.aid-ds-table th,
+.aid-ds-table td {
+  padding: var(--ds-space-3);
+  border-block-end: 1px solid var(--ds-role-border-default);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.aid-ds-table th {
+  color: var(--ds-role-text-secondary);
+}
+
+.aid-ds-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.aid-ds-dialog {
+  box-sizing: border-box;
+  width: max-content;
+  max-inline-size: calc(100vw - 2 * var(--ds-space-4));
+  max-block-size: calc(100vh - 2 * var(--ds-space-4));
+  overflow: auto;
+  padding: var(--ds-space-5);
+  border: 1px solid var(--ds-role-border-default);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-role-surface-raised);
+  color: var(--ds-role-text-primary);
+}
+
+.aid-ds-dialog__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+}
+
+.aid-ds-dialog__header h2 {
+  margin-block: 0 var(--ds-space-3);
+}
+
+.aid-ds-dialog__content {
+  min-inline-size: 0;
+}
+
+.aid-ds-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+  margin-block-start: var(--ds-space-4);
 }
 
 @media (prefers-reduced-motion: reduce) {

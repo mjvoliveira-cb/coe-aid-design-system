@@ -17,9 +17,9 @@ npm test
 ```
 
 The catalogue is served at `/` and `/design-system` by the same Vite app. The
-original static HTML structure, navigation and specimens remain in
-`index.html`; the Button and Input preview mounts render the library's actual
-public exports.
+original static HTML structure and navigation remain in `index.html`. Preview
+mounts render the actual library exports: Button, Input, Search, Select, Badge,
+Card, Dialog and Table.
 
 ## Official theme token exports
 
@@ -45,10 +45,10 @@ approach, current coverage gaps and guidance for AI coding agents.
 The [AI Design System Guidelines](./docs/AI-DESIGN-SYSTEM-GUIDELINES.md)
 provide the practical workflow for applying these proposals in consuming
 applications.
-The React + TypeScript scaffold follows the
+The React + TypeScript library follows the
 [Component Library Architecture](./docs/COMPONENT-LIBRARY-ARCHITECTURE.md).
-It implements a bounded Button and Input proof, not a complete or design-
-approved component library.
+It implements eight bounded components, not a complete or design-approved
+component library.
 
 The page is an illustrative reference, not a production component library.
 “Implemented & validated” applies only to explicitly listed checks and does
@@ -90,25 +90,38 @@ document or a scoped container. Theme selection changes styling, not component
 behavior. Existing theme CSS and token values retain their current approval
 and evidence status.
 
-The component package exports `Button`, `Input`, and their prop types:
+The component package exports the following components and their prop types:
 
 ```tsx
 import {
+  Badge,
   Button,
+  Card,
+  Dialog,
   Input,
-  type ButtonProps,
-  type InputProps,
+  Search,
+  Select,
+  Table,
 } from "carlsberg-aid-design-system";
 
 <Button variant="secondary" type="button">Cancel</Button>
 <Input label="Project name" required helperText="Use a short name." />
+<Search aria-label="Search initiatives" placeholder="Search by name" />
+<Select label="Category" options={[{ value: "data", label: "Data" }]} />
+<Badge variant="success">On track</Badge>
+<Card><h2>Initiative summary</h2></Card>
+<Table columns={columns} rows={rows} getRowKey={(row) => row.id} />
+<Dialog open={open} title="Review action" onClose={close}>
+  Review details
+</Dialog>
 ```
 
 The package is private and version `0.1.0` to prevent accidental publication
 while the package name, registry and API policy remain unresolved. React and
-React DOM are peer dependencies (`>=18 <20`); the checked-in development and
-unit-test setup uses React 19.2.0. React 18 compatibility must be validated
-against the built package before claiming a supported consumer matrix.
+React DOM are peer dependencies (`>=18 <20`). The checked-in development setup
+uses React 19.2.0; the built package was smoke-tested with React 18.3.1 and
+19.2.0. This bounded verification does not cover every version in the peer
+range.
 
 The canonical token file layers:
 
@@ -123,8 +136,10 @@ recipes) are not automatically shared component contracts. The
 authority, exact token status, mappings, conflicts, migration and guidance for
 AI coding agents. The [shared component architecture](./docs/COMPONENT-ARCHITECTURE.md)
 defines the proposed cross-theme behavior, anatomy, accessibility and token
-contract. Button and Input are implemented as a limited React adapter; their
-styles and token mappings remain proposals, not approved design values.
+contract. Button, Input, Search, Select, Badge, Card, Dialog and Table have
+bounded React implementations; their styles and token mappings remain
+proposals, not approved design values. The info badge uses neutral tokens
+because no information semantic role exists; Card elevation remains pending.
 See the [Group proposal](./themes/carlsberg-group/THEME.md) and
 [AiD Modern proposal](./themes/aid-modern/THEME.md) for detailed evidence.
 

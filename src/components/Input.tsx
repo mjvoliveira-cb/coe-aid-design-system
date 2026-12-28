@@ -4,6 +4,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: ReactNode;
   helperText?: ReactNode;
   errorMessage?: ReactNode;
+  labelHidden?: boolean;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -16,6 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       helperText,
       id,
       label,
+      labelHidden = false,
       ...props
     },
     ref,
@@ -29,7 +31,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div className="aid-ds-field">
-        <label className="aid-ds-field__label" htmlFor={inputId}>
+        <label
+          className={[
+            "aid-ds-field__label",
+            labelHidden && "aid-ds-field__label--visually-hidden",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          htmlFor={inputId}
+        >
           {label}
         </label>
         <input

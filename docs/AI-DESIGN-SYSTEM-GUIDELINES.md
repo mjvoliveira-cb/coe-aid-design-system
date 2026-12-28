@@ -48,8 +48,10 @@ source details there and retain their evidence and approval status.
 - Prefer existing semantic tokens and component contracts. Avoid duplicated
   values, speculative token families, unnecessary refactoring and unrelated
   redesign.
-- Treat catalogue specimens as bounded visual or interaction demonstrations,
-  not as approved or reusable production components.
+- Treat catalogue specimens as bounded visual or interaction demonstrations.
+  The React package implements a limited set of reusable components, but these
+  implementations and their theme mappings are not automatically approved or
+  production-ready.
 - Keep proposal, observation, approval and pending status distinct. Surface
   assumptions, missing evidence and unresolved decisions instead of silently
   promoting a candidate.
@@ -166,8 +168,9 @@ theme name alone.
 
 Start with the shared component contract and its catalogue entry. Reuse the
 consumer application's accessible primitives; use catalogue specimens only
-as visual/source evidence. The documented components are proposals, not
-shipped APIs.
+as visual/source evidence. The package implements a bounded set of APIs, but
+their visual and semantic mappings remain proposals rather than approved
+standards.
 
 | Component category | Agent guidance |
 | --- | --- |

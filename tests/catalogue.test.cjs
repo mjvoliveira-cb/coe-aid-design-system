@@ -72,24 +72,61 @@ test("catalogue sections have stable IDs, lifecycle status and example metadata"
   }
 });
 
-test("catalogue mounts the public Button and Input components with bounded status metadata", () => {
+test("catalogue mounts the public components with bounded implementation metadata", () => {
   const html = read("index.html");
   const entry = read("src/catalogue/main.tsx");
   const publicApi = read("src/index.ts");
   assert.match(html, /src="\/src\/catalogue\/main\.tsx"/);
-  assert.match(html, /id="button-library-preview"/);
-  assert.match(html, /id="input-library-preview"/);
-  assert.match(html, /id="button-entry"[^>]*data-catalogue-status="implemented-validated"/);
-  assert.match(html, /id="text-input-entry"[^>]*data-catalogue-status="implemented-validated"/);
-  assert.match(html, /data-catalogue-validation="component-unit-tests-and-browser-theme-smoke"/);
-  assert.match(entry, /<Button data-dialog-open="example-dialog">/);
-  assert.match(entry, /<Button variant="secondary" type="submit">/);
-  assert.match(entry, /<Input label="Search initiatives" type="search"/);
-  assert.match(entry, /import \{ Button, Input \} from "\.\.\/index"/);
+  for (const preview of [
+    "button-library-preview",
+    "input-library-preview",
+    "search-input-library-preview",
+    "select-library-preview",
+    "card-library-preview",
+    "badge-library-preview",
+    "foundation-badge-preview",
+    "project-update-badge-preview",
+    "table-library-preview",
+    "dialog-library-preview",
+  ]) {
+    assert.match(html, new RegExp(`id="${preview}"`), `${preview} is registered in the catalogue`);
+  }
+  for (const entryId of [
+    "button-entry",
+    "text-input-entry",
+    "search-field-entry",
+    "select-entry",
+    "card-entry",
+    "badge-entry",
+    "table-entry",
+    "dialog-entry",
+  ]) {
+    const entryMarkup = html.match(new RegExp(`<article\\b[^>]*id="${entryId}"[^>]*>`))?.[0];
+    assert.ok(entryMarkup, `${entryId} exists`);
+    assert.match(entryMarkup, /data-catalogue-status="implemented-validated"/);
+    assert.match(entryMarkup, /data-example-type="implemented-component"/);
+    assert.match(entryMarkup, /data-theme-scope="selected-theme"/);
+    assert.match(entryMarkup, /data-catalogue-validation="component-unit-tests-and-browser-theme-smoke"/);
+    assert.match(entryMarkup, /data-source-refs="[^"]+"/);
+  }
+  assert.match(entry, /<Search label="Search initiatives"/);
+  assert.match(entry, /<Select/);
+  assert.match(entry, /<Card>/);
+  assert.match(entry, /<Badge variant="success">/);
+  assert.match(entry, /<Table/);
+  assert.match(entry, /<Dialog/);
+  assert.match(publicApi, /export \{ Badge \} from "\.\/components\/Badge"/);
   assert.match(publicApi, /export \{ Button \} from "\.\/components\/Button"/);
+  assert.match(publicApi, /export \{ Card \} from "\.\/components\/Card"/);
+  assert.match(publicApi, /export \{ Dialog \} from "\.\/components\/Dialog"/);
   assert.match(publicApi, /export \{ Input \} from "\.\/components\/Input"/);
+  assert.match(publicApi, /export \{ Search \} from "\.\/components\/Search"/);
+  assert.match(publicApi, /export \{ Select \} from "\.\/components\/Select"/);
+  assert.match(publicApi, /export \{ Table \} from "\.\/components\/Table"/);
   assert.doesNotMatch(html, /class="button (?:primary|secondary)"[^>]*>(?:Primary action|Secondary action)/);
   assert.doesNotMatch(html, /id="example-name"/);
+  assert.doesNotMatch(html, /id="example-select"/);
+  assert.doesNotMatch(html, /id="example-dialog"/);
 });
 
 test("library exposes explicit token/theme styles and keeps component selectors namespaced", () => {
@@ -106,6 +143,18 @@ test("library exposes explicit token/theme styles and keeps component selectors 
   assert.doesNotMatch(css, /(?:^|\n)\s*(?:html|body|button|input|select|textarea|:root)\b/m);
   assert.match(css, /\.aid-ds-button/);
   assert.match(css, /\.aid-ds-field/);
+  for (const selector of [
+    ".aid-ds-badge",
+    ".aid-ds-card",
+    ".aid-ds-dialog",
+    ".aid-ds-table",
+    ".aid-ds-select",
+  ]) {
+    assert.ok(css.includes(selector), `${selector} styles are present`);
+  }
+  assert.match(css, /--ds-role-success-background/);
+  assert.match(css, /--ds-role-warning-background/);
+  assert.match(css, /--ds-role-error-background/);
 });
 
 test("catalogue navigation links resolve to sections or the architecture guide", () => {
@@ -141,6 +190,8 @@ test("catalogue distinguishes bounded component implementations from proposed sp
   assert.match(html, /Component implementation is available; design and token mapping remain proposals/);
   assert.match(architecture, /have a limited React implementation marked `implemented-validated`/);
   assert.match(html, /data-example-type="implemented-component"/);
+  assert.match(html, /info presentation intentionally falls back to neutral/);
+  assert.match(html, /Elevation remains pending/);
 });
 
 test("catalogue architecture links existing authoritative specifications", () => {
@@ -224,13 +275,24 @@ test("core component entries include lifecycle, theme, token and source guidance
     const id = attribute(entry, "id");
     const status = attribute(entry, "data-catalogue-status");
     assert.ok(id, "Every component entry has a stable ID");
-    const implemented = ["button-entry", "text-input-entry"].includes(id);
+    const implemented = [
+      "button-entry",
+      "text-input-entry",
+      "search-field-entry",
+      "select-entry",
+      "card-entry",
+      "dialog-demo",
+      "dialog-entry",
+      "badge-entry",
+      "table-entry",
+    ].includes(id);
     assert.equal(status, implemented ? "implemented-validated" : "proposed", `${id} has bounded lifecycle metadata`);
     assert.ok(attribute(entry, "data-example-type"), `${id} identifies its example type`);
     assert.equal(attribute(entry, "data-theme-scope"), "selected-theme", `${id} uses the selected theme`);
     assert.ok(attribute(entry, "data-source-refs"), `${id} records its source references`);
     if (implemented) {
       assert.match(entry, /<span class="catalogue-status" data-status="implemented-validated">Implemented &amp; validated<\/span>/, `${id} identifies its bounded validation`);
+      assert.match(entry, /data-catalogue-validation="component-unit-tests-and-browser-theme-smoke"/, `${id} names its bounded validation`);
     } else {
       assert.match(entry, /<span class="catalogue-status" data-status="proposed">Proposed<\/span>/, `${id} visibly says Proposed`);
     }
@@ -243,19 +305,20 @@ test("core component entries include lifecycle, theme, token and source guidance
   }
 });
 
-test("select and dialog specimens use themed roles and retain bounded native behavior", () => {
+test("select and dialog entries render the reusable native components", () => {
   const html = read("index.html");
   const css = read("styles.css");
   const controller = read("main.js");
   const catalogueEntry = read("src/catalogue/main.tsx");
-  assert.match(html, /id="example-select"/);
-  assert.match(html, /id="example-dialog" aria-labelledby="example-dialog-title"/);
-  assert.match(catalogueEntry, /data-dialog-open="example-dialog"/);
-  assert.match(css, /select, input:not\(\[type="checkbox"\]\), textarea[^}]*background: var\(--ds-role-field-background\)/);
-  assert.match(css, /select option[^}]*background: var\(--ds-role-popup-background\)/);
-  assert.match(css, /dialog[^}]*background: var\(--ds-role-surface-raised\)/);
-  assert.match(controller, /target\.showModal\(\)/);
-  assert.match(html, /<form method="dialog">/);
+  const componentCss = read("src/styles/components.css");
+  assert.match(html, /id="select-library-preview"/);
+  assert.match(html, /id="dialog-library-preview"/);
+  assert.match(catalogueEntry, /<Select/);
+  assert.match(catalogueEntry, /<Dialog/);
+  assert.match(componentCss, /\.aid-ds-field \.aid-ds-select[^}]*background-color: var\(--ds-role-field-background\)/);
+  assert.match(componentCss, /\.aid-ds-dialog[^}]*background-color: var\(--ds-role-surface-raised\)/);
+  assert.doesNotMatch(html, /<dialog\b/);
+  assert.doesNotMatch(controller, /showModal/);
 });
 
 test("all local catalogue links resolve and responsive examples are bounded to existing catalogue rules", () => {
