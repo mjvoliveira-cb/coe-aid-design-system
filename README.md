@@ -48,13 +48,20 @@ applications.
 The React + TypeScript library follows the
 [Component Library Architecture](./docs/COMPONENT-LIBRARY-ARCHITECTURE.md).
 It implements eight bounded primitives and seven lightweight compositions,
-not a complete or design-approved component library. The patterns are
+with a Vite library/catalogue build, public exports and declarations,
+consumer-type examples, component/repository tests and generated-theme checks.
+The repository implementation is validated only within that stated scope; it
+is not a fully approved production design system. External consumer integration,
+package publication, design approval and full accessibility/contrast
+validation remain pending. The patterns are
 `PageHeader`, `KpiPanel`, `FilterBar`, `FormLayout`, `DataTablePattern`,
 `ConfirmationDialog` and `EmptyState`.
 
-The page is an illustrative reference, not a production component library.
+The catalogue remains an illustrative reference with live mounts for the
+implemented library entries; it is not itself a production component library.
 “Implemented & validated” applies only to explicitly listed checks and does
-not imply design approval, accessibility conformance or contrast compliance.
+not imply design approval, accessibility conformance, contrast compliance or
+production readiness.
 The Foundations and core Components sections include source-traceable specimens
 for both official theme proposals. Their presence does not imply that the
 specimens are production components or that the proposed values are approved.

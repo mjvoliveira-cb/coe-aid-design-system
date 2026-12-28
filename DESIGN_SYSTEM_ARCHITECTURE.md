@@ -1,27 +1,30 @@
 # Carlsberg AI-assisted Delivery Design System: architecture
 
-Date: 2026-12-21; token, component and catalogue architecture updates: 2026-12-23
-Status: architecture proposals; token structure and catalogue status metadata are implemented, while theme values and production component recipes remain unapproved/unimplemented
+Date: 2026-12-21; token, component and catalogue architecture updates: 2026-12-23; React library and pattern implementation: 2026-12-28
+Status: canonical token structure, catalogue metadata, private React/Vite library and bounded application patterns are implemented in this repository; theme values, production recipes and release governance remain unapproved
 Scope: evolve this catalogue into a reusable system with two supported themes:
 **Carlsberg Group** and **Carlsberg AiD Modern**.
 
 Since the original assessment, the catalogue has added official proposal
-options/exports and a layered canonical token contract. Existing stylesheet
-consumers, legacy IDs and application previews remain available. No application
-components or external applications have been migrated.
+options/exports and a layered canonical token contract, and this repository has
+added a private React + TypeScript library with live catalogue integrations.
+Existing stylesheet consumers, legacy IDs and application previews remain
+available. No external application has been migrated or the package published.
 
 ## 1. Current architecture
 
 ### Repository inventory
 
-This project is a small, framework-free static site. The catalogue has no
-package manifest, component package or release configuration. A simple HTTP
-server runs it; Node.js runs its maintenance scripts and tests.
+This project began as a framework-free static site and is now a hybrid
+repository containing the preserved catalogue and a private React + TypeScript
+component library. The local package/build infrastructure does not establish
+external distribution or a governed release.
 
 ```text
 .
 ├── .gitignore
 ├── README.md
+├── package.json
 ├── index.html
 ├── main.js
 ├── styles.css
@@ -37,7 +40,14 @@ server runs it; Node.js runs its maintenance scripts and tests.
 ├── docs/
 │   ├── CATALOGUE-ARCHITECTURE.md
 │   ├── TOKEN-ARCHITECTURE.md
-│   └── COMPONENT-ARCHITECTURE.md
+│   ├── COMPONENT-ARCHITECTURE.md
+│   └── COMPONENT-LIBRARY-ARCHITECTURE.md
+├── src/
+│   ├── components/
+│   ├── patterns/
+│   ├── styles/components.css
+│   ├── catalogue/main.tsx
+│   └── index.ts
 └── themes/
     ├── aid.css
     ├── aid-modern.css
@@ -189,7 +199,7 @@ to be the Carlsberg Digital Style Guide.
 | Brittle extraction | Both generators use regular expressions; one requires an exact selector set and the other expects flat, line-start blocks | Preserve their current limited contract; add fixture failures or remove scraping from the official path |
 | Raw snapshots not portable | Tailwind directives, `@source "../src"`, application selectors and undefined external variables cannot be loaded as standalone themes | Keep them as references rather than official consumer entry points |
 | Known accessibility limitations | README and tag specimen acknowledge low-contrast stage labels and Run treatment | Require measured, approved accessible role pairs before official release |
-| No release contract | No versioned package, source manifest, consumer compatibility policy or local agent entry point | Add lightweight version/provenance and implementation documentation first |
+| No governed release contract | A private `0.1.0` package manifest and build exist, but there is no published artifact, approved source/version policy, consumer compatibility policy or release workflow | Confirm package ownership, registry, provenance, compatibility policy and release governance before publication |
 
 The live catalogue was inspected through the shared browser. At the time of
 that initial inspection it had five options; it now has two official theme
@@ -462,10 +472,12 @@ labelled legacy/reference view.
 
 The shared component contract is documented in
 [`docs/COMPONENT-ARCHITECTURE.md`](./docs/COMPONENT-ARCHITECTURE.md). It is an
-architecture proposal, not design approval. Step 9 added the initial React
-package implementation; Steps 10 and 11 expanded it to bounded primitives
-and application-level compositions. Remaining contracts and pending token
-values are not thereby approved.
+architecture proposal, not design approval. Steps 9–11 established the
+private React/Vite package, eight bounded core components, seven
+application-level compositions, namespaced recipes, public types and live
+catalogue mounts. This is repository implementation evidence only: remaining
+contracts and pending token values are not thereby approved, and no external
+application has been migrated.
 
 Extract the useful common rules from the existing stylesheet, not whole
 application CSS snapshots. Use namespaced component selectors to avoid
@@ -497,7 +509,10 @@ Corporate marketing hero/quote/brand-strip patterns should remain optional.
 Keep framework-neutral behavior contracts as the source of truth. The React
 adapter and its application-level compositions are bounded implementations;
 applications may continue to use their established accessible primitives.
-The package must not fork the common theme or interaction rules.
+The package must not fork the common theme or interaction rules. Remaining
+work is evidence/approval for visual recipes and complete behaviors, plus
+external consumer integration and release governance—not an initial React
+scaffold.
 
 ### Validation to add incrementally
 
@@ -571,12 +586,11 @@ generated exports. The current structure is:
 ├── tokens.css                         # canonical layered source
 ├── app-theme-previews.css             # generated application adapters
 ├── src/
-│   ├── index.ts                       # public package exports
-│   ├── components/
-│   │   ├── Button.tsx
-│   │   └── Input.tsx
+│   ├── index.ts                       # public component and pattern exports
+│   ├── components/                    # eight bounded React components
+│   ├── patterns/                      # seven application-level compositions
 │   ├── styles/components.css          # namespaced component recipes
-│   └── catalogue/main.tsx             # mounts public components in catalogue
+│   └── catalogue/main.tsx             # mounts public exports in catalogue
 ├── docs/
 │   ├── CATALOGUE-ARCHITECTURE.md        # information hierarchy/status/agent guidance
 │   ├── TOKEN-ARCHITECTURE.md
@@ -599,16 +613,22 @@ generated exports. The current structure is:
 ```
 
 Connected Worker and Portfolio Hub stylesheets remain application snapshots
-under `themes/`. Do not split token sources or move reference CSS. The initial
-private component package is a bounded React adapter, not a release or a
-replacement for the existing catalogue and exports.
+under `themes/`. Do not split token sources or move reference CSS. The private
+component package is a bounded repository implementation, not a published
+release or a replacement for the existing catalogue and exports. Its package
+manifest declares React and React DOM peer dependencies `>=18 <20`; bounded
+smoke checks cover React 18.3.1 and 19.2.0, but the full support range is not
+approved or verified. Vite builds the library and catalogue, TypeScript emits
+declarations, and consumer API types are checked. External package consumption
+and release remain pending.
 [`docs/TOKEN-ARCHITECTURE.md`](./docs/TOKEN-ARCHITECTURE.md) documents the
 implemented layers, status semantics, provenance and compatibility. A
 changelog/version marker and automated release check should precede publishing
 an approved version. [`docs/CATALOGUE-ARCHITECTURE.md`](./docs/CATALOGUE-ARCHITECTURE.md)
 defines the catalogue hierarchy, lifecycle labels, example metadata,
 traceability and AI-agent usage. The catalogue remains a proposal and specimen
-gallery; status metadata does not approve a theme or imply production components.
+gallery with bounded implemented library entries; status metadata does not
+approve a theme or imply production readiness.
 
 ## 9. Migration strategy from the existing implementation
 
@@ -620,8 +640,8 @@ gallery; status metadata does not approve a theme or imply production components
 | 3. Verify and resolve | Verify exact Malty values/source versions; approve colors, role pairs, typography, modes, responsive behavior and accessibility target | Not complete; record evidence/conflicts and owner approvals, never fabricate values |
 | 4. Define component contract | Specify shared behavior/anatomy/accessibility, semantic/component token needs and theme styling boundary | Framework-neutral contract documented in `docs/COMPONENT-ARCHITECTURE.md`; implementation must preserve its pending decisions |
 | 4A. Define catalogue architecture | Organize the catalogue, define entry statuses and example metadata, preserve theme/source traceability and state agent-consumption rules | Architecture and structural metadata documented in `docs/CATALOGUE-ARCHITECTURE.md`; static page remains illustrative and theme values remain proposals |
-| 5. Implement shared recipes | Add recipes and migrate catalogue specimens incrementally | Steps 9–11 provide a private React/Vite package, namespaced primitives, seven application-level compositions and live catalogue mounts. These mappings remain proposals; additional component and role decisions remain future work |
-| 6. Integrate agents and pilot | Publish versioned guidance and update AiD bundles; validate a consumer flow per theme | Future; no external application has been migrated |
+| 5. Implement shared recipes | Add recipes and migrate catalogue specimens incrementally | Steps 9–11 provide a private React/Vite package, eight bounded core components, seven application-level compositions and live catalogue mounts. Theme mappings and recipes remain proposals; comprehensive behavior/accessibility evidence and design approval remain future work |
+| 6. Integrate agents and pilot | Publish versioned guidance and update AiD bundles; validate a consumer flow per theme | Pending; no external application has been migrated, and no versioned package has been published |
 | 7. Deprecate deliberately | Retire duplicate inputs, old previews or aliases only after usage review and a documented transition | Future; breaking changes explicit, prior release retained, rollback verified |
 
 Do not combine a visual redesign, framework migration and public-name
@@ -647,13 +667,15 @@ again. Exact source versions, property values and the decisions below remain
 | Supported modes and default | Modes differ today; “black-oriented” does not determine default appearance | Specify modes/default per theme; do not derive unapproved dark/light palettes |
 | Responsive layout breakpoints | Catalogue uses 420/600/760px rules, inspected corporate CSS uses 900px, and Connected Worker has application-specific rem breakpoints | Verify Malty layout guidance; approve a shared breakpoint/reflow contract rather than copying all existing values |
 | Status and chart policy | Some current tag combinations have known contrast issues; chart ordering differs | Approve accessible semantic pairs and a stable categorical ordering |
-| Component library strategy | Current repository exports tokens, not a library; Ant Design is a functionality reference only | Confirm CSS/HTML recipes versus framework adapters and dependency policy; do not infer adoption of Ant Design |
+| Component library strategy | A private React/Vite library with bounded components and patterns now exists; external distribution and consumer integration do not | Confirm API ownership, CSS contract, adapter and dependency policy, and release governance; do not infer adoption of Ant Design |
 | Accessibility and browser support | Modern CSS is used without a documented support matrix | Confirm WCAG 2.2 AA target, supported enterprise browsers and required forced-colour/reduced-motion behavior |
-| Distribution and governance | No release/version/CI mechanism exists in this checkout | Confirm source-control home, maintainer, release/version policy and copied-CSS versus package delivery |
+| Distribution and governance | A private package/build exists, but there is no published artifact or governed release workflow | Confirm source-control home, maintainer, registry, provenance, release/version policy and migration from copied CSS to package consumption |
 | Legacy theme compatibility | Current IDs, aliases, files and copied consumer snapshots may be in use; their future guarantee is not established by references | Preserve them now; confirm deprecation window, version boundary and opt-in migration before any breaking change |
 | Legacy/reference visibility | Seven options currently expose useful comparisons: two official, three legacy and two application previews | Keep only the two official proposals in the primary group; retain legacy/reference access during an agreed transition period |
 | Agent rollout | AID currently advertises three experiences with copied exports | Coordinate the two-choice guidance and token release; preserve existing application decisions |
 
-**Next step:** verify values under the accepted source authority, resolve the
-pending design and delivery decisions, then implement the first bounded migration phase.
-No implementation or design-value changes are authorized by this assessment.
+**Next step:** continue source verification and resolve the pending design and
+delivery decisions; then authorize the external consumer pilot and accessibility
+and visual validation needed for a governed release. The repository library and
+catalogue implementation already exist, but this assessment does not approve
+design values or authorize external integration, publication or production use.

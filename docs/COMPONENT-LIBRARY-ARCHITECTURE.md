@@ -1,17 +1,21 @@
 # React component library architecture
 
-Status: proposed; no React component library or build system is implemented
-Scope: target architecture and roadmap for a reusable React + TypeScript
-library and its integrated catalogue preview. This document does not approve
-theme values, implement components, or change the current catalogue.
+Status: repository implementation established for the private React + TypeScript
+library, bounded component set, application patterns and live catalogue mounts;
+design approval, external consumer integration, package ownership and release
+governance remain pending.
+Scope: architecture, evidence boundaries and roadmap for the reusable library
+and its integrated catalogue preview. Implementation does not approve theme
+values, establish production readiness or authorize external publication.
 
 ## 1. Recommendation
 
-Keep one design system with two separately specified theme proposals. Add a
-React + TypeScript adapter that realizes the existing framework-neutral
-component contracts, and keep the catalogue in this repository as the library's
-integrated documentation and preview surface. The catalogue should render the
-library's exported components rather than parallel visual mocks.
+Keep one design system with two separately specified theme proposals. Maintain
+the bounded React + TypeScript adapter that realizes the existing
+framework-neutral component contracts, and keep the catalogue in this
+repository as the library's integrated documentation and preview surface. The
+catalogue should render the library's exported components rather than parallel
+visual mocks.
 
 Use Vite for both the catalogue application and library build, TypeScript for
 the public API and declaration files, and plain namespaced CSS for component
@@ -26,37 +30,39 @@ types and implementation details belong to the adapter.
 
 ## 2. Repository evidence and current state
 
-The standalone repository currently has:
+The repository began as a static catalogue and now includes:
 
-- A static single-page catalogue at `index.html`, styled by `styles.css` and
-  controlled by `main.js`. It is served from the repository root and has no
-  application router or `/design-system` route.
+- The preserved catalogue structure at `index.html`, styled by `styles.css`
+  and controlled by `main.js`, plus a Vite React application build serving the
+  integrated catalogue at `/` and `/design-system`. The catalogue remains a
+  single page without a router dependency.
 - Canonical editable token source in `tokens.css`; generated theme exports in
   `themes/`; a separate generated application-preview adapter.
 - Two official theme proposals, `carlsberg-group` and `aid-modern`. Existing
   values and semantic mappings are not design-approved. Legacy exports and
   selectors are compatibility-sensitive.
-- A framework-neutral component architecture and catalogue entries that
-  describe proposals and bounded specimens, not production components.
-- Node-based catalogue/token tests and token/theme-preview generation checks.
-- No `package.json`, React or TypeScript source, Vite configuration, package
-  exports, component tests, browser test suite, or package release workflow.
+- A framework-neutral component contract and a private React + TypeScript
+  library exposing Button, Input, Search, Select, Badge, Card, Dialog and
+  Table, plus PageHeader, KpiPanel, FilterBar, FormLayout, DataTablePattern,
+  ConfirmationDialog and EmptyState.
+- Vite library and catalogue builds, a public entry point, generated type
+  declarations, explicit CSS/theme subpath exports, consumer API type examples,
+  component and repository tests, and theme/token generator checks.
+- A live catalogue that mounts the public library components and patterns for
+  implemented entries while retaining static specimens and legacy views.
+- No external application integration, packed-consumer release pilot,
+  publication workflow, or approved package ownership/release policy.
 
-The tracked CoE Portfolio Hub reference does not currently contain the
-`/design-system` route. A separate, modified feature worktree under the Hub's
-temporary directory does contain a showcase route, but it aliases an adjacent
-CarlShare source directory by absolute local path. That worktree is not a
-portable library integration and was not modified. The design-system
-repository's future preview route should therefore be hosted by its own
-integrated catalogue application. Replacing the Hub route's local alias with
-the published library would be a separate, explicitly authorized consumer
-integration; this proposal does not change the Hub.
+The `/design-system` preview is hosted by this repository's integrated
+catalogue. Any CoE Portfolio Hub route or other external consumer remains a
+separate, explicitly authorized integration; this architecture does not change
+those applications or treat a local path alias as package distribution.
 
-## 3. Target structure
+## 3. Current structure and incremental destination
 
-Keep existing paths and token ownership during migration. Add the package and
-catalogue source beside the existing catalogue, then retire old files only in a
-separate compatibility-reviewed step.
+Keep existing paths and token ownership during migration. The package and
+catalogue source now live beside the existing catalogue; retire old files only
+in a separate compatibility-reviewed step.
 
 ```text
 .
@@ -68,18 +74,13 @@ separate compatibility-reviewed step.
 ├── tsconfig.json
 ├── tsconfig.library.json              # declaration output
 ├── src/
-│   ├── index.ts                       # supported public exports
-│   ├── components/
-│   │   ├── Button/
-│   │   ├── TextInput/
-│   │   └── ...
+│   ├── index.ts                       # public component and pattern exports
+│   ├── components/                    # bounded React primitives
+│   ├── patterns/                      # application-level compositions
 │   ├── styles/
 │   │   └── components.css             # namespaced component recipes
 │   └── catalogue/
-│       ├── main.tsx
-│       ├── routes/
-│       │   └── design-system.tsx      # integrated /design-system preview
-│       └── entries/                   # catalogue metadata/specimen composition
+│       └── main.tsx                   # public exports mounted in catalogue
 ├── tokens.css                         # existing canonical token source
 ├── themes/                            # existing generated and reference files
 ├── docs/
@@ -88,13 +89,12 @@ separate compatibility-reviewed step.
 ```
 
 The catalogue is the documentation interface of the same repository and build,
-not a separately scaffolded demo or validation application. Vite's SPA
-fallback can serve the integrated catalogue at `/design-system`; no router
-dependency is justified while it is a single-page catalogue. Retain the
-current static catalogue as a working fallback until the React preview has
-equivalent sections, stable anchors, theme controls and source/status
-metadata. Do not move or regenerate `tokens.css` as part of the initial
-scaffold.
+not a separately scaffolded demo or validation application. Vite serves the
+single-page catalogue at `/design-system`; no router dependency is justified.
+The existing root catalogue, hierarchy, anchors, theme controls and
+source/status metadata remain in place. Implemented entries mount public
+components and patterns; other specimens remain illustrative. Do not move or
+regenerate `tokens.css` as part of library work.
 
 The listed source paths are a target, not a mandate to move current files in
 one change. Preserve existing root catalogue and generated-file paths until
@@ -132,11 +132,12 @@ business workflow or data-fetching policy. Theme switching must only change
 appearance. Component behavior, state meaning and accessible relationships
 remain the same in both themes.
 
-The first implementation slice should be a small, useful primitive set
-(Button, Link, TextInput/FormField and the shared focus treatment). More
-complex Select, Dialog, Navigation and Table work should follow their
-respective interaction and accessibility acceptance criteria rather than
-being inferred from current static specimens.
+The implemented library is bounded to its current exported components and
+patterns. It does not include a standalone Link or Navigation component, and
+existing implementations do not satisfy every behavior in the framework-
+neutral registry. Additional components and behavior must follow their
+interaction and accessibility acceptance criteria rather than being inferred
+from static specimens.
 
 ### CSS isolation
 
@@ -194,12 +195,14 @@ stable anchors, entry IDs and lifecycle metadata:
 3. Patterns
 4. Adoption and sources
 
-Replace each visual component specimen with the corresponding exported
-component as that component is implemented. Keep the catalogue entry as the
-source-traceable description of purpose, variants, theme coverage, token
-dependencies, usage guidance, limitations and validation. Link or render
-examples from the same public API consumers use. Do not maintain a second,
-conflicting component contract in catalogue-only code.
+Replace applicable component specimens with the corresponding exported
+component as implementation and validation allow. Implemented core and
+application-pattern entries now mount their public exports; other specimens
+remain illustrative. Keep each catalogue entry as the source-traceable
+description of purpose, variants, theme coverage, token dependencies, usage
+guidance, limitations and validation. Link or render examples from the same
+public API consumers use. Do not maintain a second, conflicting component
+contract in catalogue-only code.
 
 Preserve these lifecycle values and meanings exactly:
 
@@ -217,7 +220,8 @@ lifecycle metadata. A successful test, live specimen or rendered theme is not
 design approval, accessibility conformance, contrast compliance or
 production readiness. Record bounded validation evidence on each entry.
 
-The integrated catalogue should provide:
+The integrated catalogue provides the following for implemented entries;
+coverage of remaining specimens and behaviors is still incremental:
 
 - The existing navigation and stable anchors.
 - A selector for the two official theme proposals that updates only theme
@@ -227,10 +231,11 @@ The integrated catalogue should provide:
 - Source, token, lifecycle, validation and limitations metadata.
 - Responsive examples without inventing official breakpoints.
 
-Keep the plain root catalogue usable until the integrated page has parity.
-Do not create a second validation application. The separate CoE Hub route is
-an external consumer reference, not the catalogue's source of truth; do not
-modify it in this architecture step.
+Keep the root catalogue and its existing content usable alongside the
+integrated mounts; parity does not mean every specimen is a library component.
+Do not create a second validation application. External application routes are
+consumer references, not the catalogue's source of truth; do not modify them
+without explicit authorization.
 
 ## 7. Build, packaging and distribution
 
@@ -251,7 +256,8 @@ consumer smoke test before publishing.
 
 ### Package contract
 
-Proposed package export surface (the package name and registry remain pending):
+The private package currently exposes this surface (the approved distribution
+name, owner and registry remain pending):
 
 ```text
 <package>                 React components and public types
@@ -266,12 +272,13 @@ private source files, catalogue modules, application snapshots, or generated
 assets accidentally. Keep CSS and theme files present in the packed artifact
 and document imports in consumer setup guidance.
 
-Declare `react` and `react-dom` as peer dependencies, with corresponding type
-packages available for development and tests. The Hub reference currently
-uses React 19.2.0; treat that as one observed consumer, not proof of the full
-supported range. Confirm the minimum and maximum React versions and test them
-before publishing a support promise. Avoid imposing the Hub's TanStack,
-Tailwind, Radix or portfolio dependencies on every library consumer.
+The private package manifest currently declares `react` and `react-dom` as
+peer dependencies (`>=18 <20`), with corresponding type packages available
+for development and tests. Bounded smoke checks cover React 18.3.1 and 19.2.0;
+this is not evidence for every version in the declared range or an approved
+support policy. Confirm the minimum and maximum React versions and test them
+before publishing a support promise. Avoid imposing an external application's
+TanStack, Tailwind, Radix or portfolio dependencies on every library consumer.
 
 ### Distribution and versioning
 
@@ -335,46 +342,50 @@ No Hub files are changed by this proposal.
 - **CSS collisions:** consumers have their own global styles and token names.
   Namespace component selectors and test against a host stylesheet; avoid
   global resets and unscoped element rules.
-- **React compatibility:** the Hub's observed React version is not a support
-  matrix. Peer range and declaration compatibility need explicit tests.
-- **Current showcase portability:** the temporary Hub route's absolute
-  CarlShare Vite alias is machine-specific and must not be copied into this
-  repository's library or catalog build.
+- **React compatibility:** the manifest declares `>=18 <20`; bounded smoke
+  checks cover React 18.3.1 and 19.2.0. The full peer range and official
+  support policy remain unverified.
 - **Font and asset rights:** Montserrat is required by the current direction,
   but package-owned font distribution and brand asset rights are not
   established.
-- **Complex widgets:** select, dialog and navigation specimens do not prove
-  complete keyboard, focus, portal or assistive-technology behavior. Gate
-  implementation on component-specific acceptance tests.
+- **Complex widgets:** Select and Dialog implementations exist, but their
+  presence and current tests do not prove complete keyboard, focus, portal or
+  assistive-technology behavior. Navigation remains a specimen. Complete
+  component-specific acceptance tests are still required.
 - **Source/approval gaps:** Malty 3.0 values and theme mappings remain pending.
   The component build must not convert observations or legacy values into
   approved standards.
 
 ## 10. Incremental implementation roadmap
 
-This sequence is proposed for approval; no step below is implemented by this
-document.
+The original implementation sequence is retained below with current status
+and bounded repository evidence. Completion of a repository phase does not
+resolve design, accessibility, governance, external-consumer or release
+decisions.
 
-| Phase | Scope | Exit evidence |
+| Phase | Scope | Status and exit evidence |
 | --- | --- | --- |
-| 8A. Confirm package contract | Decide package owner/name, registry, React support policy, CSS export model, theme/mode combinations and release status | Recorded decisions; no source/token changes required |
-| 8B. Scaffold build | Add TypeScript/Vite package and integrated catalogue build while retaining root catalogue and current generators | Clean library/catalogue builds; existing three token/catalogue checks pass |
-| 8C. Theme bridge | Package existing canonical/generated theme CSS as explicit exports; document consumer setup without changing values | Packed-artifact CSS/theme imports and both official theme previews verified |
-| 8D. First React primitives | Implement Button, Link, TextInput/FormField and focus behavior from existing contracts | Types, behavior tests, both-theme browser checks and entry metadata |
-| 8E. Remaining core components | Implement approved Select, Navigation, Table, Card, Badge and Dialog contracts in dependency order | Component-specific interaction and responsive acceptance evidence |
-| 8F. Live catalogue migration | Replace static specimens incrementally with actual exports while preserving hierarchy, IDs, sources and lifecycle labels | Catalogue coverage tests, route/browser checks, old root page retired only after parity review |
-| 8G. Consumer and release pilot | Consume a packed version in an authorized React application, resolve peer/asset/CSS issues, publish a versioned prerelease | Isolated consumer build, release evidence and documented rollback |
+| 8A. Confirm package contract | Decide package owner/name, registry, React support policy, CSS export model, theme/mode combinations and release status | **Partial.** A private package manifest, ESM entry, CSS/theme exports and declared React peer range exist. Registry/owner, support policy, approved CSS contract, theme/mode policy and release status remain undecided. |
+| 8B. Scaffold build | Add TypeScript/Vite package and integrated catalogue build while retaining root catalogue and current generators | **Implemented in-repository.** Library and catalogue builds, declaration generation and consumer API type-check are configured; build and repository tests plus token/theme-preview generator checks pass. |
+| 8C. Theme bridge | Package existing canonical/generated theme CSS as explicit exports; document consumer setup without changing values | **Implemented in-repository.** Canonical token and two official theme CSS subpaths are exported and documented; browser smoke checks confirmed both themes update computed styling. Packed-artifact consumer imports remain part of the external release pilot. |
+| 8D. First React primitives | Implement Button, Link, TextInput/FormField and focus behavior from existing contracts | **Partial.** Button and Input, with namespaced token-backed styling, public types and component tests, are implemented. No separate Link component exists; complete focus/accessibility acceptance and approved visual recipes remain pending. |
+| 8E. Remaining core components | Implement approved Select, Navigation, Table, Card, Badge and Dialog contracts in dependency order | **Implemented to bounded repository scope.** Search, Select, Table, Card, Badge and Dialog are exported and tested; seven application-level patterns are also implemented. Navigation and a standalone Link remain specimens/contracts, and component implementations are not design-approved or fully accessibility-validated. |
+| 8F. Live catalogue migration | Replace static specimens incrementally with actual exports while preserving hierarchy, IDs, sources and lifecycle labels | **Implemented for the named library entries.** Existing catalogue navigation and stable sections remain; public components and patterns mount in the integrated catalogue. Other specimens remain static, and the root catalogue has not been retired. Build, catalogue coverage tests and bounded browser checks provide repository evidence. |
+| 8G. Consumer and release pilot | Consume a packed version in an authorized React application, resolve peer/asset/CSS issues, publish a versioned prerelease | **Pending.** No external application has been migrated, no packed-artifact consumer pilot or publication has been performed, and release governance remains unresolved. |
 
-Before 8D/8E implementation, add unresolved token/component roles to the
+Before extending 8D/8E, record unresolved token/component roles in the
 existing pending-decision register. Do not make design approval a side effect
-of coding. A later consumer application integration is separate from this
-repository's integrated catalogue and requires its owner's authorization.
+of implementation. External consumer integration is separate from this
+repository's integrated catalogue and requires the consumer owner's
+authorization.
 
 ## 11. Decisions to resolve
 
 1. Who owns the package name and release permissions; which internal npm
    registry is approved?
-2. Which React versions and TypeScript declaration targets are supported?
+2. Which React versions and TypeScript declaration targets are officially
+   supported? The manifest's `>=18 <20` peer range and bounded checks of
+   React 18.3.1 and 19.2.0 do not by themselves settle this policy.
 3. Is the initial API a proposal prerelease or a design-approved production
    contract?
 4. Which exact theme/mode combinations may the first release expose?
@@ -383,8 +394,8 @@ repository's integrated catalogue and requires its owner's authorization.
 6. What CSS selector prefix, import order and consumer override policy are
    approved?
 7. What authority governs font files and any Carlsberg brand assets?
-8. Is the modified Hub feature worktree's `/design-system` route intended as
-   the first external consumer, and when is a separate integration authorized?
+8. Which external application, if any, is authorized as the first consumer
+   pilot, and when is that separate integration approved?
 
 Until resolved, keep existing tokens, theme proposals, source references,
 catalogue IDs, lifecycle labels and framework-neutral component contracts

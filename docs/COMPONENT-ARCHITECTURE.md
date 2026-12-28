@@ -37,9 +37,16 @@ pending mappings remain governed by the contracts below.
 - [`themes/aid-modern.css`](../themes/aid-modern.css) and
   [`themes/carlsberg-group.css`](../themes/carlsberg-group.css) remain generated
   token exports. They do not include component behavior or recipes.
-- [`src/index.ts`](../src/index.ts) exports the eight bounded components and
-  their types. The package build emits ESM and declarations; this is not a
-  complete or design-approved component library.
+- [`src/index.ts`](../src/index.ts) exports the eight bounded components, the
+  seven application-level patterns and their public types. The Vite library
+  build emits ESM and TypeScript declarations; the private package declares
+  React/React DOM `>=18 <20`, with bounded smoke checks on React 18.3.1 and
+  19.2.0. The library and integrated catalogue have build, type, consumer API,
+  component and repository-test coverage. Browser smoke checks cover the two
+  official theme selections, pattern mounts, dialog behavior, console errors
+  and horizontal overflow at one tested narrow viewport. This is not a
+  published package or a claim of WCAG conformance, contrast compliance,
+  design approval or production readiness.
 - [`app-theme-previews.css`](../app-theme-previews.css) is a limited adapter
   for app-token comparisons, not application components.
 - The Group and AiD Modern theme proposals contain component observations and
@@ -439,38 +446,46 @@ keyboard-operable, how a form validates, or what business state means.
 | ID | Decision still pending | Needed before |
 | --- | --- | --- |
 | C1 | Extract/verify the relevant Malty 3.0 foundation, color and state roles | Approving any theme value or shared state-pair mapping |
-| C2 | Confirm component roles and foreground/background/border pairs, including tinted field/search/popup and inverse navigation contexts | Implementing theme styles |
+| C2 | Confirm component roles and foreground/background/border pairs, including tinted field/search/popup and inverse navigation contexts | Approving existing candidate theme styles or adding production recipes |
 | C3 | Confirm shared density/size assignments, target touch size, responsive breakpoints and table narrow-layout policy | Publishing component measurements or production recipes |
 | C4 | Confirm accessibility conformance target and supported browser/input/assistive-technology matrix | Claiming conformance or releasing a tested component set |
 | C5 | Confirm whether AiD Modern officially supports dark mode and define mode behavior | Claiming supported modes or shipping theme-mode guarantees |
-| C6 | Confirm component API and distribution strategy: CSS recipes, framework adapters, package/versioning and release governance | Publishing runtime component files or migration promises |
+| C6 | Confirm component API and distribution strategy: CSS recipes, framework adapters, package/versioning and release governance | Publishing a stable API or making migration promises |
 | C7 | Assign design, brand, accessibility and engineering approvers; record decision IDs | Promoting a proposal to an approved contract |
 
 None of these choices is needed to record this architecture. The current
 catalogue and exports remain unchanged; this document does not approve their
 legacy values.
 
-## 11. Implementation sequence after approval
+## 11. Remaining approval and validation sequence
+
+The repository now contains the bounded React components, application
+patterns, public exports, namespaced recipes and live catalogue mounts. The
+sequence below applies to remaining evidence, approval, validation and release;
+it does not imply that implementation is still awaiting a scaffold.
 
 1. **Resolve foundations and token gaps.** Verify M3 evidence, settle semantic
-   role pairs and approve size/mode/accessibility decisions. Add no component
-   code until required token mappings are complete.
-2. **Characterize the contract.** Define the component registry/API neutral
-   to framework, map every component to its behavior and state tests, and
-   record compatibility expectations.
-3. **Implement shared recipes.** Add a namespaced CSS recipe layer or the
-   approved distribution mechanism; reference semantic and approved component
-   tokens only. Keep theme-specific selectors limited to token values.
-4. **Build catalogue specimens from recipes.** Replace illustrative styles
-   incrementally, marking any remaining static examples as specimens.
-5. **Validate and release.** Test keyboard/screen-reader semantics, state
+   role pairs and approve size/mode/accessibility decisions. Do not promote
+   existing candidate mappings to approved values without that evidence.
+2. **Reconcile contracts and implementations.** Compare the framework-neutral
+   registry with current public APIs and tests; document gaps such as
+   standalone Link and Navigation behavior, then record compatibility
+   expectations before extending the library.
+3. **Review and approve visual recipes.** Existing namespaced CSS consumes
+   semantic roles, but recipes and role mappings remain proposals. Revise or
+   approve them only through the documented governance and evidence process.
+4. **Complete catalogue coverage deliberately.** Keep live public component
+   and pattern examples connected to the source-traceable entries. Remaining
+   static specimens stay labelled as specimens until actual behavior exists.
+5. **Validate before release.** Test keyboard/screen-reader semantics, state
    transitions, contrast on approved pairs, zoom/reflow, both themes and every
-   approved mode. Publish only after source, visual and accessibility approvals.
+   approved mode. Publish only after source, visual and accessibility approvals
+   and an authorized consumer/package release pilot.
 6. **Add adapters only for proven consumers.** Keep app-specific business
    components outside the shared core; do not select a component library from
    the Ant Design reference alone.
 
-### Acceptance criteria for a future implementation
+### Acceptance criteria before production adoption or release
 
 - Each in-scope component has one shared behavior contract and no theme-specific
   business or interaction fork.
