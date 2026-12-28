@@ -462,9 +462,10 @@ labelled legacy/reference view.
 
 The shared component contract is documented in
 [`docs/COMPONENT-ARCHITECTURE.md`](./docs/COMPONENT-ARCHITECTURE.md). It is an
-architecture proposal, not design approval. Step 9 adds a limited React
-package implementation for Button and Input; the remaining component
-contracts and pending token values are not thereby approved.
+architecture proposal, not design approval. Step 9 added the initial React
+package implementation; Steps 10 and 11 expanded it to bounded primitives
+and application-level compositions. Remaining contracts and pending token
+values are not thereby approved.
 
 Extract the useful common rules from the existing stylesheet, not whole
 application CSS snapshots. Use namespaced component selectors to avoid
@@ -493,10 +494,10 @@ tab behavior exists. A workflow stage badge is a pattern with business context,
 not a requirement that every enterprise application adopt AID's lifecycle.
 Corporate marketing hero/quote/brand-strip patterns should remain optional.
 
-Keep framework-neutral behavior contracts as the source of truth. The Step 9
-React adapter is an initial implementation for a demonstrated React consumer;
+Keep framework-neutral behavior contracts as the source of truth. The React
+adapter and its application-level compositions are bounded implementations;
 applications may continue to use their established accessible primitives.
-The adapter must not fork the common theme or interaction rules.
+The package must not fork the common theme or interaction rules.
 
 ### Validation to add incrementally
 
@@ -551,15 +552,15 @@ collections as the sole integration mechanism; those can be replaced on update.
 
 The token structure is intentionally incremental: retain the existing
 catalogue hierarchy and root [`tokens.css`](./tokens.css) as the canonical
-source. The Step 9 Vite/React package adds a bounded component adapter and
-catalogue mount without moving token ownership or replacing existing
+source. The Vite/React package adds bounded component and pattern adapters with
+catalogue mounts without moving token ownership or replacing existing
 generated exports. The current structure is:
 
 ```text
 .
 ├── README.md
 ├── DESIGN_SYSTEM_ARCHITECTURE.md
-├── package.json                       # private Step 9 package scaffold
+├── package.json                       # private React/Vite package
 ├── index.html
 ├── main.js
 ├── styles.css
@@ -619,7 +620,7 @@ gallery; status metadata does not approve a theme or imply production components
 | 3. Verify and resolve | Verify exact Malty values/source versions; approve colors, role pairs, typography, modes, responsive behavior and accessibility target | Not complete; record evidence/conflicts and owner approvals, never fabricate values |
 | 4. Define component contract | Specify shared behavior/anatomy/accessibility, semantic/component token needs and theme styling boundary | Framework-neutral contract documented in `docs/COMPONENT-ARCHITECTURE.md`; implementation must preserve its pending decisions |
 | 4A. Define catalogue architecture | Organize the catalogue, define entry statuses and example metadata, preserve theme/source traceability and state agent-consumption rules | Architecture and structural metadata documented in `docs/CATALOGUE-ARCHITECTURE.md`; static page remains illustrative and theme values remain proposals |
-| 5. Implement shared recipes | Add recipes and migrate catalogue specimens incrementally | Step 9 provides an initial private React/Vite package, namespaced Button/Input recipes and live catalogue mounts. These mappings remain proposals; other components and role decisions remain future work |
+| 5. Implement shared recipes | Add recipes and migrate catalogue specimens incrementally | Steps 9–11 provide a private React/Vite package, namespaced primitives, seven application-level compositions and live catalogue mounts. These mappings remain proposals; additional component and role decisions remain future work |
 | 6. Integrate agents and pilot | Publish versioned guidance and update AiD bundles; validate a consumer flow per theme | Future; no external application has been migrated |
 | 7. Deprecate deliberately | Retire duplicate inputs, old previews or aliases only after usage review and a documented transition | Future; breaking changes explicit, prior release retained, rollback verified |
 

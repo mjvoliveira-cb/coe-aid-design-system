@@ -58,7 +58,7 @@ test("AI guidance disclaims production and accessibility approval", () => {
 
   assert.match(guidelines, /not a component package or an approval of design/);
   assert.match(guidelines, /The catalogue is a reference and preview, not\s+evidence of design approval/);
-  assert.match(guidelines, /remaining specimens are not production\s+components/);
+  assert.match(guidelines, /implementations are not\s+automatically production-ready/);
   assert.match(guidelines, /not a claim of WCAG\s+conformance/);
   assert.match(guidelines, /does not approve theme values or certify accessibility/);
 });

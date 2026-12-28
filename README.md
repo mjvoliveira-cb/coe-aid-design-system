@@ -19,7 +19,7 @@ npm test
 The catalogue is served at `/` and `/design-system` by the same Vite app. The
 original static HTML structure and navigation remain in `index.html`. Preview
 mounts render the actual library exports: Button, Input, Search, Select, Badge,
-Card, Dialog and Table.
+Card, Dialog, Table and the seven application-level patterns.
 
 ## Official theme token exports
 
@@ -47,8 +47,10 @@ provide the practical workflow for applying these proposals in consuming
 applications.
 The React + TypeScript library follows the
 [Component Library Architecture](./docs/COMPONENT-LIBRARY-ARCHITECTURE.md).
-It implements eight bounded components, not a complete or design-approved
-component library.
+It implements eight bounded primitives and seven lightweight compositions,
+not a complete or design-approved component library. The patterns are
+`PageHeader`, `KpiPanel`, `FilterBar`, `FormLayout`, `DataTablePattern`,
+`ConfirmationDialog` and `EmptyState`.
 
 The page is an illustrative reference, not a production component library.
 “Implemented & validated” applies only to explicitly listed checks and does
@@ -59,6 +61,73 @@ specimens are production components or that the proposed values are approved.
 For source-backed entry details, use the [Carlsberg Group theme proposal](./themes/carlsberg-group/THEME.md),
 [AiD Modern theme proposal](./themes/aid-modern/THEME.md), [shared component contract](./docs/COMPONENT-ARCHITECTURE.md)
 and [token architecture](./docs/TOKEN-ARCHITECTURE.md).
+
+## Application-level patterns
+
+The patterns compose exported primitives without taking ownership of
+application data or business rules. Search and filter values, form validation
+and submission, confirmation behavior, and data-table actions remain controlled
+by the consuming application.
+
+```tsx
+import {
+  Badge,
+  DataTablePattern,
+  FilterBar,
+  PageHeader,
+  Search,
+  Select,
+  type TableColumn,
+} from "carlsberg-aid-design-system";
+
+type Initiative = { id: string; name: string; status: "success" | "warning" };
+
+const columns: readonly TableColumn<Initiative>[] = [
+  { key: "name", header: "Initiative", render: (row) => row.name },
+  {
+    key: "status",
+    header: "Status",
+    render: (row) => <Badge variant={row.status}>{row.status}</Badge>,
+  },
+];
+
+function InitiativeList({ rows }: { rows: readonly Initiative[] }) {
+  return (
+    <>
+      <PageHeader title="Initiatives" description="Review current work." />
+      <FilterBar
+        search={<Search aria-label="Search initiatives" />}
+        filters={<Select label="Category" options={[]} />}
+      />
+      <DataTablePattern columns={columns} rows={rows} getRowKey={(row) => row.id} />
+    </>
+  );
+}
+```
+
+`KpiPanel` composes `Card` and optional `Badge` status content. `FormLayout`
+provides native form structure without form state or validation. `ConfirmationDialog`
+wraps the controlled `Dialog`; the caller changes its `open` prop in response to
+the callbacks. `EmptyState` provides optional actions and visuals without a
+mandatory icon dependency. See the
+[component architecture](./docs/COMPONENT-ARCHITECTURE.md#77-application-level-patterns)
+for the bounded contracts and deferred behaviors.
+
+The package declares React and React DOM as peer dependencies (`>=18 <20`).
+The checked-in setup uses React 19; compatibility smoke tests cover React
+18.3.1 and 19.2.0, not every release in that range. Build declarations and run
+the complete local checks with:
+
+```sh
+npm run build
+npm test
+node scripts/generate-theme-tokens.cjs --check
+node scripts/generate-app-theme-previews.cjs --check
+```
+
+Build the catalogue locally with `npm run dev`, then open `/` or
+`/design-system`. The catalogue selects either Carlsberg Group or Carlsberg AiD
+Modern; theme selection changes token-backed styling, not component behavior.
 
 ```html
 <html data-theme="aid-modern" data-mode="light">
@@ -137,8 +206,9 @@ authority, exact token status, mappings, conflicts, migration and guidance for
 AI coding agents. The [shared component architecture](./docs/COMPONENT-ARCHITECTURE.md)
 defines the proposed cross-theme behavior, anatomy, accessibility and token
 contract. Button, Input, Search, Select, Badge, Card, Dialog and Table have
-bounded React implementations; their styles and token mappings remain
-proposals, not approved design values. The info badge uses neutral tokens
+bounded React implementations, as do the seven compositions listed below.
+Their styles and token mappings remain proposals, not approved design values.
+The info badge uses neutral tokens
 because no information semantic role exists; Card elevation remains pending.
 See the [Group proposal](./themes/carlsberg-group/THEME.md) and
 [AiD Modern proposal](./themes/aid-modern/THEME.md) for detailed evidence.
@@ -194,8 +264,9 @@ node scripts/generate-app-theme-previews.cjs --check
 
 The catalogue adds official theme options/downloads while retaining legacy and
 application-reference options. Its preview selector does not change any other
-application. No component library or runtime selector is installed by these
-token exports.
+application. The explicit token/theme CSS exports remain separate from the
+component entry point; importing only those CSS files does not install
+components or a runtime theme selector.
 
 ## Source and validation limits
 

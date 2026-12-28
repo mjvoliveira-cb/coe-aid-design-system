@@ -3,7 +3,14 @@ import {
   Button,
   Card,
   Dialog,
+  ConfirmationDialog,
+  DataTablePattern,
+  EmptyState,
+  FilterBar,
+  FormLayout,
   Input,
+  KpiPanel,
+  PageHeader,
   Search,
   Select,
   Table,
@@ -11,7 +18,15 @@ import {
   type ButtonProps,
   type CardProps,
   type DialogProps,
+  type ConfirmationDialogProps,
+  type DataTablePatternProps,
+  type EmptyStateProps,
+  type FilterBarProps,
+  type FormLayoutProps,
   type InputProps,
+  type KpiItem,
+  type KpiPanelProps,
+  type PageHeaderProps,
   type SearchProps,
   type SelectOption,
   type SelectProps,
@@ -50,6 +65,31 @@ const dialog: DialogProps = {
   children: "Details",
   onClose: () => undefined,
 };
+const pageHeader: PageHeaderProps = {
+  title: "Initiatives",
+  description: "Review current work.",
+};
+const kpis: readonly KpiItem[] = [
+  { key: "active", label: "Active", value: 12, status: { label: "On track", variant: "success" } },
+];
+const kpiPanel: KpiPanelProps = { title: "Overview", items: kpis };
+const filterBar: FilterBarProps = { search: <Search aria-label="Search initiatives" />, filters: <Select label="Category" options={options} /> };
+const formLayout: FormLayoutProps = { title: "New initiative", onSubmit: (event) => event.preventDefault() };
+const dataTable: DataTablePatternProps<InitiativeRow> = {
+  columns,
+  rows: [{ id: "one", name: "Workflow improvement" }],
+  getRowKey: (row) => row.id,
+  emptyState: "No initiatives.",
+  rowActions: (row) => <Button aria-label={`Open ${row.name}`}>Open</Button>,
+};
+const confirmation: ConfirmationDialogProps = {
+  open: false,
+  title: "Confirm action",
+  onConfirm: () => undefined,
+  onCancel: () => undefined,
+  confirmLoading: false,
+};
+const emptyState: EmptyStateProps = { kind: "no-results", title: "No results" };
 
 export function ConsumerApiExample() {
   return (
@@ -62,6 +102,13 @@ export function ConsumerApiExample() {
       <Select {...select} />
       <Table {...table} />
       <Dialog {...dialog} />
+      <PageHeader {...pageHeader} />
+      <KpiPanel {...kpiPanel} />
+      <FilterBar {...filterBar} />
+      <FormLayout {...formLayout} />
+      <DataTablePattern {...dataTable} />
+      <ConfirmationDialog {...confirmation} />
+      <EmptyState {...emptyState} />
     </>
   );
 }

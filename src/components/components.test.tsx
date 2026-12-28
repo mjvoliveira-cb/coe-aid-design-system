@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useState, type FormEvent } from "react";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { Card } from "./Card";
@@ -8,6 +9,13 @@ import { Input } from "./Input";
 import { Search } from "./Search";
 import { Select } from "./Select";
 import { Table, type TableColumn } from "./Table";
+import { ConfirmationDialog } from "../patterns/ConfirmationDialog";
+import { DataTablePattern } from "../patterns/DataTablePattern";
+import { EmptyState } from "../patterns/EmptyState";
+import { FilterBar } from "../patterns/FilterBar";
+import { FormLayout } from "../patterns/FormLayout";
+import { KpiPanel } from "../patterns/KpiPanel";
+import { PageHeader } from "../patterns/PageHeader";
 
 const dialogMethods = ["showModal", "close"] as const;
 let dialogMethodDescriptors: Partial<
@@ -328,5 +336,253 @@ describe("Table", () => {
     expect(
       document.querySelector(".aid-ds-table tbody td")?.getAttribute("colspan"),
     ).toBe("2");
+  });
+});
+
+describe("PageHeader", () => {
+  it("renders a semantic page heading with optional breadcrumb and actions", () => {
+    render(
+      <PageHeader
+        title="Initiatives"
+        description="Review current work."
+        breadcrumbs={<nav aria-label="Breadcrumb">Home / Work</nav>}
+        actions={<Button>Create initiative</Button>}
+      />,
+    );
+
+    expect(screen.getByRole("heading", { level: 1, name: "Initiatives" })).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Create initiative" })).toBeTruthy();
+    expect(screen.getByText("Review current work.")).toBeTruthy();
+  });
+});
+
+describe("KpiPanel", () => {
+  it("renders a variable collection of metrics and optional Badge statuses", () => {
+    render(
+      <KpiPanel
+        title="Portfolio overview"
+        items={[
+          {
+            key: "active",
+            label: "Active initiatives",
+            value: 12,
+            description: "Across all teams.",
+            status: { label: "On track", variant: "success" },
+          },
+          { key: "review", label: "In review", value: 3 },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole("heading", { name: "Portfolio overview" })).toBeTruthy();
+    expect(screen.getByText("Active initiatives")).toBeTruthy();
+    expect(screen.getByText("12")).toBeTruthy();
+    expect(screen.getByText("Across all teams.")).toBeTruthy();
+    expect(screen.getByText("On track").classList.contains("aid-ds-badge--success")).toBe(true);
+    expect(screen.getByText("In review")).toBeTruthy();
+  });
+});
+
+describe("FilterBar", () => {
+  it("composes consumer-controlled Search, Select and actions without owning filter behavior", () => {
+    const onSearchChange = vi.fn();
+    const onSelectChange = vi.fn();
+    render(
+      <FilterBar
+        search={
+          <Search
+            label="Search initiatives"
+            value=""
+            onChange={onSearchChange}
+          />
+        }
+        filters={
+          <Select
+            label="Category"
+            value=""
+            onChange={onSelectChange}
+            options={[{ value: "data", label: "Data" }]}
+          />
+        }
+        actions={<Button>Export</Button>}
+      />,
+    );
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search initiatives" }), {
+      target: { value: "workflow" },
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Category" }), {
+      target: { value: "data" },
+    });
+    expect(onSearchChange).toHaveBeenCalledOnce();
+    expect(onSelectChange).toHaveBeenCalledOnce();
+    expect(screen.getByRole("button", { name: "Export" })).toBeTruthy();
+  });
+});
+
+describe("FormLayout", () => {
+  it("provides semantic form structure, associated title/description and a footer slot", () => {
+    const onSubmit = vi.fn((event: FormEvent<HTMLFormElement>) => event.preventDefault());
+    render(
+      <FormLayout
+        title="New initiative"
+        description="Provide the initial details."
+        footer={<Button type="submit">Save</Button>}
+        onSubmit={onSubmit}
+      >
+        <Input label="Initiative name" required />
+      </FormLayout>,
+    );
+
+    const form = screen.getByRole("form", { name: "New initiative" });
+    expect(form.getAttribute("aria-describedby")).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Initiative name" })).toBeTruthy();
+    fireEvent.submit(form);
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(screen.getByRole("button", { name: "Save" })).toBeTruthy();
+  });
+});
+
+describe("DataTablePattern", () => {
+  type Row = { id: string; name: string; status: "success" | "warning" };
+  const columns: readonly TableColumn<Row>[] = [
+    { key: "name", header: "Initiative", render: (row) => row.name },
+    {
+      key: "status",
+      header: "Status",
+      render: (row) => <Badge variant={row.status}>{row.status}</Badge>,
+    },
+  ];
+
+  it("composes Table, Badge content and optional row-level actions", () => {
+    render(
+      <DataTablePattern
+        caption="Initiatives"
+        columns={columns}
+        rows={[{ id: "one", name: "Workflow", status: "success" }]}
+        getRowKey={(row) => row.id}
+        rowActions={(row) => <Button aria-label={`Open ${row.name}`}>Open</Button>}
+      />,
+    );
+
+    const table = screen.getByRole("table", { name: "Initiatives" });
+    expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(3);
+    expect(screen.getByText("Workflow")).toBeTruthy();
+    expect(screen.getByText("success").classList.contains("aid-ds-badge--success")).toBe(true);
+    expect(screen.getByRole("button", { name: "Open Workflow" })).toBeTruthy();
+  });
+
+  it("supports a custom empty presentation without adding data-grid behavior", () => {
+    render(
+      <DataTablePattern
+        columns={columns}
+        rows={[]}
+        getRowKey={(row) => row.id}
+        emptyState={<span>No matching initiatives.</span>}
+      />,
+    );
+
+    expect(screen.getByText("No matching initiatives.")).toBeTruthy();
+  });
+});
+
+describe("ConfirmationDialog", () => {
+  it("renders named actions, disables confirmation while loading and reports confirm", () => {
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
+    render(
+      <ConfirmationDialog
+        open
+        title="Archive initiative?"
+        description="This action changes its availability."
+        confirmLabel="Archive"
+        confirmLoading
+        onConfirm={onConfirm}
+        onCancel={onCancel}
+      >
+        <p>Additional confirmation details.</p>
+      </ConfirmationDialog>,
+    );
+
+    expect(screen.getByRole("dialog", { name: "Archive initiative?" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Cancel" })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+    expect((screen.getByRole("button", { name: "Archive" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByText("Additional confirmation details.")).toBeTruthy();
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(onCancel).not.toHaveBeenCalled();
+  });
+
+  it("calls cancel once for the footer action and does not classify confirm as cancel", () => {
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
+    function ControlledConfirmation() {
+      const [open, setOpen] = useState(true);
+      return (
+        <ConfirmationDialog
+          open={open}
+          title="Confirm change"
+          onConfirm={() => {
+            onConfirm();
+            setOpen(false);
+          }}
+          onCancel={() => {
+            onCancel();
+            setOpen(false);
+          }}
+        >
+          Continue?
+        </ConfirmationDialog>
+      );
+    }
+
+    const firstRender = render(<ControlledConfirmation />);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onCancel).toHaveBeenCalledOnce();
+    expect(onConfirm).not.toHaveBeenCalled();
+    firstRender.unmount();
+
+    render(<ControlledConfirmation />);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(onConfirm).toHaveBeenCalledOnce();
+    expect(onCancel).toHaveBeenCalledOnce();
+  });
+});
+
+describe("EmptyState", () => {
+  it("renders a named state with optional visual and action slots", () => {
+    render(
+      <EmptyState
+        kind="no-results"
+        title="No initiatives found"
+        description="Try another search."
+        visual={<span>Illustration</span>}
+        primaryAction={<Button>Clear search</Button>}
+        secondaryAction={<Button variant="secondary">Create initiative</Button>}
+      />,
+    );
+
+    expect(screen.getByRole("region", { name: "No initiatives found" })).toBeTruthy();
+    expect(screen.getByText("Illustration").parentElement?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "Clear search" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Create initiative" })).toBeTruthy();
+  });
+
+  it("uses unique labelled headings when multiple empty states are rendered", () => {
+    const { container } = render(
+      <>
+        <EmptyState title="No data" />
+        <EmptyState title="No results" kind="no-results" />
+      </>,
+    );
+
+    const regions = container.querySelectorAll(".aid-ds-empty-state");
+    expect(regions).toHaveLength(2);
+    expect(regions[0].getAttribute("aria-labelledby")).not.toBe(
+      regions[1].getAttribute("aria-labelledby"),
+    );
   });
 });

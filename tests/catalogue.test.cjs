@@ -188,7 +188,7 @@ test("catalogue distinguishes bounded component implementations from proposed sp
   const architecture = read("docs/CATALOGUE-ARCHITECTURE.md");
   assert.match(html, /Static visual specimen/);
   assert.match(html, /Component implementation is available; design and token mapping remain proposals/);
-  assert.match(architecture, /have a limited React implementation marked `implemented-validated`/);
+  assert.match(architecture, /mount bounded public React implementations/);
   assert.match(html, /data-example-type="implemented-component"/);
   assert.match(html, /info presentation intentionally falls back to neutral/);
   assert.match(html, /Elevation remains pending/);
@@ -265,6 +265,13 @@ test("core component entries include lifecycle, theme, token and source guidance
     "dialog-pattern",
     "status-badge",
     "data-table",
+    "page-header-pattern",
+    "kpi-panel-pattern",
+    "filter-bar-pattern",
+    "form-layout-pattern",
+    "data-table-pattern",
+    "confirmation-dialog-pattern",
+    "empty-state-pattern",
   ];
   const names = entries.map((markup) => attribute(markup, "data-catalogue-entry"));
 
@@ -285,6 +292,13 @@ test("core component entries include lifecycle, theme, token and source guidance
       "dialog-entry",
       "badge-entry",
       "table-entry",
+      "page-header-pattern",
+      "kpi-panel-pattern",
+      "filter-bar-pattern",
+      "form-layout-pattern",
+      "data-table-pattern",
+      "confirmation-dialog-pattern",
+      "empty-state-pattern",
     ].includes(id);
     assert.equal(status, implemented ? "implemented-validated" : "proposed", `${id} has bounded lifecycle metadata`);
     assert.ok(attribute(entry, "data-example-type"), `${id} identifies its example type`);
@@ -302,6 +316,33 @@ test("core component entries include lifecycle, theme, token and source guidance
     assert.match(entry, /themes\/aid-modern\/THEME\.md/, `${id} links the Modern proposal`);
     assert.match(entry, /Accessibility|accessibility/, `${id} states accessibility guidance`);
     assert.match(entry, /Validation|validation/, `${id} states validation limits`);
+  }
+});
+
+test("application pattern entries mount the exported library patterns", () => {
+  const html = read("index.html");
+  const catalogue = read("src/catalogue/main.tsx");
+  const publicApi = read("src/index.ts");
+  const previews = [
+    ["page-header-pattern", "page-header-pattern-preview", "PageHeader"],
+    ["kpi-panel-pattern", "kpi-panel-pattern-preview", "KpiPanel"],
+    ["filter-bar-pattern", "filter-bar-pattern-preview", "FilterBar"],
+    ["form-layout-pattern", "form-layout-pattern-preview", "FormLayout"],
+    ["data-table-pattern", "data-table-pattern-preview", "DataTablePattern"],
+    ["confirmation-dialog-pattern", "confirmation-dialog-pattern-preview", "ConfirmationDialog"],
+    ["empty-state-pattern", "empty-state-pattern-preview", "EmptyState"],
+  ];
+
+  for (const [entryId, previewId, component] of previews) {
+    const entry = html.match(new RegExp(`<article\\b[^>]*id="${entryId}"[^>]*>`))?.[0];
+    assert.ok(entry, `${entryId} has a catalogue entry`);
+    assert.match(entry, /data-catalogue-status="implemented-validated"/);
+    assert.match(entry, /data-example-type="implemented-component"/);
+    assert.match(entry, /data-theme-scope="selected-theme"/);
+    assert.match(entry, /data-source-refs="[^"]+"/);
+    assert.match(html, new RegExp(`id="${previewId}"`));
+    assert.match(catalogue, new RegExp(`<${component}\\b`), `${component} is mounted from the library`);
+    assert.match(publicApi, new RegExp(`export \\{ ${component} \\} from "\\.\\/patterns\\/`));
   }
 });
 

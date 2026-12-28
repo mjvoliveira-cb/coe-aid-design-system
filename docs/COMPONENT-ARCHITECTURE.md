@@ -1,7 +1,7 @@
 # Shared component architecture
 
 Date: 2026-12-22  
-Status: framework-neutral contract; bounded React implementations for Button, Input, Search, Select, Badge, Card, Dialog and Table added in Step 10
+Status: framework-neutral contract; bounded React implementations for Button, Input, Search, Select, Badge, Card, Dialog and Table plus seven application-level compositions added
 Extends: [Design system architecture](../DESIGN_SYSTEM_ARCHITECTURE.md) and [canonical token architecture](./TOKEN-ARCHITECTURE.md).
 
 ## 1. Purpose and scope
@@ -13,7 +13,10 @@ or application/business logic.
 
 This document remains the shared behavior and specification contract. The
 React package implements bounded Button, Input, Search, Select, Badge, Card,
-Dialog and Table components under `src/`. These implementations do not change
+Dialog and Table components under `src/components/`, plus PageHeader,
+KpiPanel, FilterBar, FormLayout, DataTablePattern, ConfirmationDialog and
+EmptyState under `src/patterns/`. The patterns compose the public primitives
+and do not add application business logic. These implementations do not change
 canonical tokens or approve any design values. Unimplemented behaviors and
 pending mappings remain governed by the contracts below.
 
@@ -22,7 +25,8 @@ pending mappings remain governed by the contracts below.
 - [`index.html`](../index.html) contains catalogue examples for foundations,
   navigation, progress bars and fixed-theme patterns. Button, Input, Search,
   Select, Badge, Card, Dialog and Table entries mount the actual public React
-  components; other examples remain illustrative. Some navigation/tab examples
+  components. The application-pattern entries mount the actual public pattern
+  exports; other examples remain illustrative. Some navigation/tab examples
   are non-interactive spans.
 - [`styles.css`](../styles.css) defines catalogue styles directly and is not a
   distributable component stylesheet. Namespaced component recipes live in
@@ -366,6 +370,27 @@ They may be specified for a real consumer, but must build on the shared
 contracts and receive their own evidence/approval. No workflow in Carlsberg
 Group, AiD Modern, Portfolio Hub, Connected Worker or CarlShare is imposed on
 every future application.
+
+### 7.7 Application-level patterns
+
+These compositions are lightweight React exports that reuse the shared
+primitives. They provide structure only; consuming applications retain
+ownership of data, routing, validation, filtering and business decisions.
+
+| Pattern | Bounded contract | Deferred behavior |
+| --- | --- | --- |
+| `PageHeader` | Page-level heading with optional description, breadcrumbs and actions | Navigation structure, action destinations and non-page heading levels |
+| `KpiPanel` | Keyed metric items rendered with `Card`; optional descriptions and `Badge` status | Metric calculation, fetching, business status meaning and charting |
+| `FilterBar` | Flexible `search`, `filters` and `actions` slots for consumer-controlled controls | Filter schema, query interpretation and data filtering |
+| `FormLayout` | Native form structure with optional title, description, children and footer | Form state, validation, submission and field behavior |
+| `DataTablePattern` | Generic `Table` composition with columns, rows, optional row actions and empty content | Sorting, pagination, filtering, selection and data-grid behavior |
+| `ConfirmationDialog` | Controlled `Dialog` with confirm/cancel actions and optional confirmation loading/disabled state | Confirmation business logic, persistence and application navigation |
+| `EmptyState` | Named no-data, no-results or initial content with optional visual and actions | Mandatory iconography, action behavior and application-specific recovery |
+
+The catalogue renders these public exports under the currently selected
+official theme. Their existence and unit/build checks establish implementation
+coverage only; theme mappings remain proposals and do not establish design
+approval, accessibility conformance or production readiness.
 
 ## 8. Theme-specific appearance contract
 
