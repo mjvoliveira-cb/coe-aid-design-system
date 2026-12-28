@@ -35,6 +35,11 @@ approach, current coverage gaps and guidance for AI coding agents.
 The [AI Design System Guidelines](./docs/AI-DESIGN-SYSTEM-GUIDELINES.md)
 provide the practical workflow for applying these proposals in consuming
 applications.
+The proposed React + TypeScript package and integrated live-catalogue
+architecture is documented in
+[Component Library Architecture](./docs/COMPONENT-LIBRARY-ARCHITECTURE.md).
+No component library is implemented yet; that proposal does not approve theme
+values or replace the existing catalogue and component contracts.
 
 The page is an illustrative reference, not a production component library.
 “Implemented & validated” applies only to explicitly listed checks and does
