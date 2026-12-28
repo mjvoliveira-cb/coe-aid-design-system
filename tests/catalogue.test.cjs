@@ -72,6 +72,42 @@ test("catalogue sections have stable IDs, lifecycle status and example metadata"
   }
 });
 
+test("catalogue mounts the public Button and Input components with bounded status metadata", () => {
+  const html = read("index.html");
+  const entry = read("src/catalogue/main.tsx");
+  const publicApi = read("src/index.ts");
+  assert.match(html, /src="\/src\/catalogue\/main\.tsx"/);
+  assert.match(html, /id="button-library-preview"/);
+  assert.match(html, /id="input-library-preview"/);
+  assert.match(html, /id="button-entry"[^>]*data-catalogue-status="implemented-validated"/);
+  assert.match(html, /id="text-input-entry"[^>]*data-catalogue-status="implemented-validated"/);
+  assert.match(html, /data-catalogue-validation="component-unit-tests-and-browser-theme-smoke"/);
+  assert.match(entry, /<Button data-dialog-open="example-dialog">/);
+  assert.match(entry, /<Button variant="secondary" type="submit">/);
+  assert.match(entry, /<Input label="Search initiatives" type="search"/);
+  assert.match(entry, /import \{ Button, Input \} from "\.\.\/index"/);
+  assert.match(publicApi, /export \{ Button \} from "\.\/components\/Button"/);
+  assert.match(publicApi, /export \{ Input \} from "\.\/components\/Input"/);
+  assert.doesNotMatch(html, /class="button (?:primary|secondary)"[^>]*>(?:Primary action|Secondary action)/);
+  assert.doesNotMatch(html, /id="example-name"/);
+});
+
+test("library exposes explicit token/theme styles and keeps component selectors namespaced", () => {
+  const pkg = JSON.parse(read("package.json"));
+  const css = read("src/styles/components.css");
+
+  assert.deepEqual(pkg.peerDependencies, { react: ">=18 <20", "react-dom": ">=18 <20" });
+  assert.equal(pkg.exports["./styles.css"], "./dist/styles.css");
+  assert.equal(pkg.exports["./tokens.css"], "./tokens.css");
+  assert.equal(pkg.exports["./themes/aid-modern.css"], "./themes/aid-modern.css");
+  assert.equal(pkg.exports["./themes/carlsberg-group.css"], "./themes/carlsberg-group.css");
+  assert.match(pkg.scripts["build:library"], /vite build --config vite\.library\.config\.ts/);
+  assert.match(pkg.scripts["build:library"], /tsc -p tsconfig\.library\.json/);
+  assert.doesNotMatch(css, /(?:^|\n)\s*(?:html|body|button|input|select|textarea|:root)\b/m);
+  assert.match(css, /\.aid-ds-button/);
+  assert.match(css, /\.aid-ds-field/);
+});
+
 test("catalogue navigation links resolve to sections or the architecture guide", () => {
   const html = read("index.html");
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id));
@@ -98,13 +134,13 @@ test("both official themes remain selectable and the controller switches the roo
   assert.ok(controller.includes('document.querySelectorAll("[data-mode]")'));
 });
 
-test("catalogue marks examples as specimens rather than validated production components", () => {
+test("catalogue distinguishes bounded component implementations from proposed specimens", () => {
   const html = read("index.html");
   const architecture = read("docs/CATALOGUE-ARCHITECTURE.md");
   assert.match(html, /Static visual specimen/);
-  assert.match(html, /no application actions/);
-  assert.match(architecture, /production component library is present/);
-  assert.doesNotMatch(html, /data-example-type="implemented-component"/);
+  assert.match(html, /Component implementation is available; design and token mapping remain proposals/);
+  assert.match(architecture, /have a limited React implementation marked `implemented-validated`/);
+  assert.match(html, /data-example-type="implemented-component"/);
 });
 
 test("catalogue architecture links existing authoritative specifications", () => {
@@ -188,11 +224,16 @@ test("core component entries include lifecycle, theme, token and source guidance
     const id = attribute(entry, "id");
     const status = attribute(entry, "data-catalogue-status");
     assert.ok(id, "Every component entry has a stable ID");
-    assert.equal(status, "proposed", `${id} remains a proposal`);
+    const implemented = ["button-entry", "text-input-entry"].includes(id);
+    assert.equal(status, implemented ? "implemented-validated" : "proposed", `${id} has bounded lifecycle metadata`);
     assert.ok(attribute(entry, "data-example-type"), `${id} identifies its example type`);
     assert.equal(attribute(entry, "data-theme-scope"), "selected-theme", `${id} uses the selected theme`);
     assert.ok(attribute(entry, "data-source-refs"), `${id} records its source references`);
-    assert.match(entry, /<span class="catalogue-status" data-status="proposed">Proposed<\/span>/, `${id} visibly says Proposed`);
+    if (implemented) {
+      assert.match(entry, /<span class="catalogue-status" data-status="implemented-validated">Implemented &amp; validated<\/span>/, `${id} identifies its bounded validation`);
+    } else {
+      assert.match(entry, /<span class="catalogue-status" data-status="proposed">Proposed<\/span>/, `${id} visibly says Proposed`);
+    }
     assert.match(entry, /docs\/COMPONENT-ARCHITECTURE\.md/, `${id} links the shared component contract`);
     assert.match(entry, /docs\/TOKEN-ARCHITECTURE\.md/, `${id} links token guidance`);
     assert.match(entry, /themes\/carlsberg-group\/THEME\.md/, `${id} links the Group proposal`);
@@ -206,9 +247,10 @@ test("select and dialog specimens use themed roles and retain bounded native beh
   const html = read("index.html");
   const css = read("styles.css");
   const controller = read("main.js");
+  const catalogueEntry = read("src/catalogue/main.tsx");
   assert.match(html, /id="example-select"/);
   assert.match(html, /id="example-dialog" aria-labelledby="example-dialog-title"/);
-  assert.match(html, /data-dialog-open="example-dialog"/);
+  assert.match(catalogueEntry, /data-dialog-open="example-dialog"/);
   assert.match(css, /select, input:not\(\[type="checkbox"\]\), textarea[^}]*background: var\(--ds-role-field-background\)/);
   assert.match(css, /select option[^}]*background: var\(--ds-role-popup-background\)/);
   assert.match(css, /dialog[^}]*background: var\(--ds-role-surface-raised\)/);

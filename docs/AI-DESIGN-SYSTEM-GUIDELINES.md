@@ -10,10 +10,11 @@ values.
 
 The official theme proposals are **Carlsberg Group** (`carlsberg-group`) and
 **Carlsberg AiD Modern** (`aid-modern`). Their mappings remain proposals where
-not verified and approved. The catalogue is a reference, not a production
-component library. A token export, specimen, passing test or rendered page does
-not establish design approval, accessibility conformance or contrast
-compliance.
+not verified and approved. The catalogue is a reference and preview, not
+evidence of design approval. The current React package implements Button and
+Input for bounded use and validation; remaining specimens are not production
+components. A token export, specimen, passing test or rendered page does not
+establish design approval, accessibility conformance or contrast compliance.
 
 ## Read these sources first
 

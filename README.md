@@ -8,8 +8,18 @@ approved design decisions; consult the token status and source register.
 
 ## Run locally
 
-From this directory, run `python3 -m http.server 8000`, then open
-<http://localhost:8000/>. No build step or package installation is required.
+Install dependencies once with `npm install`, then use:
+
+```sh
+npm run dev
+npm run build
+npm test
+```
+
+The catalogue is served at `/` and `/design-system` by the same Vite app. The
+original static HTML structure, navigation and specimens remain in
+`index.html`; the Button and Input preview mounts render the library's actual
+public exports.
 
 ## Official theme token exports
 
@@ -35,11 +45,10 @@ approach, current coverage gaps and guidance for AI coding agents.
 The [AI Design System Guidelines](./docs/AI-DESIGN-SYSTEM-GUIDELINES.md)
 provide the practical workflow for applying these proposals in consuming
 applications.
-The proposed React + TypeScript package and integrated live-catalogue
-architecture is documented in
+The React + TypeScript scaffold follows the
 [Component Library Architecture](./docs/COMPONENT-LIBRARY-ARCHITECTURE.md).
-No component library is implemented yet; that proposal does not approve theme
-values or replace the existing catalogue and component contracts.
+It implements a bounded Button and Input proof, not a complete or design-
+approved component library.
 
 The page is an illustrative reference, not a production component library.
 “Implemented & validated” applies only to explicitly listed checks and does
@@ -64,7 +73,44 @@ and [token architecture](./docs/TOKEN-ARCHITECTURE.md).
 ```
 
 `tokens.css` at the repository root is the canonical editable source; there is
-no `themes/tokens.css`. It layers:
+no `themes/tokens.css`. It is also exported as `carlsberg-aid-design-system/tokens.css`.
+The official proposal styles are available at:
+
+```ts
+import "carlsberg-aid-design-system/tokens.css";
+import "carlsberg-aid-design-system/themes/aid-modern.css";
+import "carlsberg-aid-design-system/styles.css";
+
+document.documentElement.dataset.theme = "aid-modern";
+```
+
+Use `themes/carlsberg-group.css` for the Carlsberg Group proposal instead.
+Theme CSS sets tokens only; choose one of the two official theme IDs on the
+document or a scoped container. Theme selection changes styling, not component
+behavior. Existing theme CSS and token values retain their current approval
+and evidence status.
+
+The component package exports `Button`, `Input`, and their prop types:
+
+```tsx
+import {
+  Button,
+  Input,
+  type ButtonProps,
+  type InputProps,
+} from "carlsberg-aid-design-system";
+
+<Button variant="secondary" type="button">Cancel</Button>
+<Input label="Project name" required helperText="Use a short name." />
+```
+
+The package is private and version `0.1.0` to prevent accidental publication
+while the package name, registry and API policy remain unresolved. React and
+React DOM are peer dependencies (`>=18 <20`); the checked-in development and
+unit-test setup uses React 19.2.0. React 18 compatibility must be validated
+against the built package before claiming a supported consumer matrix.
+
+The canonical token file layers:
 
 1. Shared `--ds-foundation-*` candidates.
 2. Theme-specific `--ds-palette-*` values.
@@ -77,7 +123,8 @@ recipes) are not automatically shared component contracts. The
 authority, exact token status, mappings, conflicts, migration and guidance for
 AI coding agents. The [shared component architecture](./docs/COMPONENT-ARCHITECTURE.md)
 defines the proposed cross-theme behavior, anatomy, accessibility and token
-contract; it does not claim that a component library has been implemented.
+contract. Button and Input are implemented as a limited React adapter; their
+styles and token mappings remain proposals, not approved design values.
 See the [Group proposal](./themes/carlsberg-group/THEME.md) and
 [AiD Modern proposal](./themes/aid-modern/THEME.md) for detailed evidence.
 

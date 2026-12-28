@@ -1,24 +1,25 @@
 # Design-system catalogue architecture
 
-Status: proposed catalogue information architecture; existing static catalogue
-and token/theme behavior are preserved  
+Status: proposed catalogue information architecture; stable structure and
+token/theme behavior are preserved, with Button and Input now backed by the
+initial React package
 Scope: catalogue navigation, entry metadata, source traceability and AI-agent
 consumption only. This document does not approve design values or implement
 production components.
 
 ## Purpose and boundaries
 
-The catalogue is a browsable reference for the two official theme proposals,
-shared foundations, component contracts and reusable application patterns. It
-is not itself a component package, a certification, or a replacement for the
+The catalogue is a browsable reference and integrated preview for the two
+official theme proposals, shared foundations, component contracts and reusable
+application patterns. It is not itself a certification or a replacement for the
 [component architecture](./COMPONENT-ARCHITECTURE.md), [token architecture](./TOKEN-ARCHITECTURE.md)
 or per-theme source specifications.
 
-`index.html`, `styles.css` and `main.js` remain the static catalogue and its
-preview controller. Do not introduce a second catalogue, duplicate the
-component registry, or move token ownership out of `tokens.css`. In particular,
-there is no `component-patterns.css` or root-level component/token architecture
-document in the current repository; the canonical specifications live under
+`index.html`, `styles.css` and `main.js` retain the existing catalogue structure
+and preview controller. Button and Input mount the package exports from
+`src/catalogue/main.tsx`; other specimens retain their prior implementation.
+Do not introduce a second catalogue, duplicate the component registry, or move
+token ownership out of `tokens.css`. The canonical specifications live under
 `docs/`.
 
 ## Information hierarchy
@@ -45,7 +46,7 @@ sections under the hierarchy above rather than creating duplicate pages:
 | Area | Existing catalogue anchors | Canonical source records | Coverage boundary |
 | --- | --- | --- | --- |
 | Foundations | `colour`, `type`, `shape`, `space`, `motion`, `layout` | [Token architecture](./TOKEN-ARCHITECTURE.md), [Group proposal](../themes/carlsberg-group/THEME.md), [AiD Modern proposal](../themes/aid-modern/THEME.md) | The catalogue now compares proposed semantic colour mappings and shows typography, spacing, grid and narrow-layout specimens. Exact Malty 3.0 values, official breakpoints, accessibility and several foundation decisions remain unverified or pending. |
-| Components | `buttons`, `forms`, `panels`, `tags`, `text`, `data`, `dialog-demo` and linked entry IDs | [Component architecture](./COMPONENT-ARCHITECTURE.md), [token architecture](./TOKEN-ARCHITECTURE.md), both theme proposals | Core button, text/search input, select, navigation, card, badge, table and dialog guidance/specimens are present. The dialog demonstrates bounded native open/close behavior; no production component library, complete application shell, notification system, menu/overlay suite or loading/empty/error implementation is provided. |
+| Components | `buttons`, `forms`, `panels`, `tags`, `text`, `data`, `dialog-demo` and linked entry IDs | [Component architecture](./COMPONENT-ARCHITECTURE.md), [token architecture](./TOKEN-ARCHITECTURE.md), both theme proposals | Button and labelled Input have a limited React implementation marked `implemented-validated` only for named checks; styling and mappings remain proposals. Other entries remain specimens/guidance. The dialog demonstrates bounded native open/close behavior; a complete application shell, notification system, menu/overlay suite or loading/empty/error components are not provided. |
 | Patterns | `aid-patterns`, `carlsberg-patterns`, and the layout/data specimens | [Component architecture](./COMPONENT-ARCHITECTURE.md) and the relevant Group/AiD Modern proposal | The fixed legacy-theme previews remain static and are not complete reusable patterns or workflow implementations. Search/filter input and data review remain bounded specimens, not end-to-end workflows. |
 | Adoption and sources | `usage`, `sources` | [Catalogue architecture](./CATALOGUE-ARCHITECTURE.md), [token architecture](./TOKEN-ARCHITECTURE.md), both theme proposals | These sections link to token downloads and source guidance. They do not grant approval to use pending values. |
 
@@ -108,13 +109,14 @@ the root theme selector's validation scope is recorded explicitly. Add a
 separate JSON registry only if a consumer needs to query entries independently
 of the HTML; do not maintain duplicate metadata pre-emptively.
 
-Most buttons, forms, tables, tags, panels and fixed-theme previews are visual
-specimens. Native text entry and selection are browser-provided interactions;
-the dialog demonstrates only its native open/close path. None proves a reusable
-component implementation or complete interaction contract. The global theme
-selector is an interactive demonstration; its current selection/appearance
-behavior is not the same as approval of theme values or mode coverage. No
-production component library is present.
+Button and the labelled text Input use the React package exports and have
+bounded implementation metadata. Their tests do not approve their visual
+mappings or establish accessibility conformance. Other forms, tables, tags,
+panels and fixed-theme previews remain specimens; the dialog demonstrates
+only its native open/close path. These examples do not establish a complete
+component library or interaction contract. The global theme selector remains
+an interactive demonstration; its selection/appearance behavior is not
+approval of theme values or mode coverage.
 
 ## Theme handling and comparison
 

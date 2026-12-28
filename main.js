@@ -11,12 +11,20 @@ appearance.addEventListener("change", () => {
   });
 });
 
-document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
-  trigger.addEventListener("click", () => {
-    const target = document.getElementById(trigger.dataset.dialogOpen);
-    if (!(target instanceof HTMLDialogElement)) {
-      throw new Error(`Dialog target "${trigger.dataset.dialogOpen}" was not found.`);
-    }
-    target.showModal();
-  });
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+
+  const trigger = event.target.closest("[data-dialog-open]");
+  if (!(trigger instanceof HTMLElement)) return;
+
+  const dialogId = trigger.dataset.dialogOpen;
+  if (!dialogId) {
+    throw new Error("The dialog trigger is missing its target ID.");
+  }
+
+  const target = document.getElementById(dialogId);
+  if (!(target instanceof HTMLDialogElement)) {
+    throw new Error(`Dialog target "${dialogId}" was not found.`);
+  }
+  target.showModal();
 });

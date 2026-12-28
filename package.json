@@ -1,0 +1,56 @@
+{
+  "name": "carlsberg-aid-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist/",
+    "tokens.css",
+    "themes/aid-modern.css",
+    "themes/carlsberg-group.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./tokens.css",
+    "./themes/aid-modern.css": "./themes/aid-modern.css",
+    "./themes/carlsberg-group.css": "./themes/carlsberg-group.css"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run build:library && npm run build:catalogue && npm run typecheck:consumer",
+    "build:library": "vite build --config vite.library.config.ts && tsc -p tsconfig.library.json",
+    "build:catalogue": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:consumer": "tsc -p tsconfig.consumer.json",
+    "test:components": "vitest run",
+    "test": "npm run test:components && node --test tests/*.test.cjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.0",
+    "@types/node": "22.16.5",
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "jsdom": "31.3.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "typescript": "5.8.3",
+    "vite": "8.4.6",
+    "vitest": "4.1.12"
+  }
+}

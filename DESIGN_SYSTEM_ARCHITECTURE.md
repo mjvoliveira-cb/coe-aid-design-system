@@ -462,9 +462,9 @@ labelled legacy/reference view.
 
 The shared component contract is documented in
 [`docs/COMPONENT-ARCHITECTURE.md`](./docs/COMPONENT-ARCHITECTURE.md). It is an
-architecture proposal only: there is no production component library, and
-neither that document nor the catalogue specimens approves pending token
-values.
+architecture proposal, not design approval. Step 9 adds a limited React
+package implementation for Button and Input; the remaining component
+contracts and pending token values are not thereby approved.
 
 Extract the useful common rules from the existing stylesheet, not whole
 application CSS snapshots. Use namespaced component selectors to avoid
@@ -493,10 +493,10 @@ tab behavior exists. A workflow stage badge is a pattern with business context,
 not a requirement that every enterprise application adopt AID's lifecycle.
 Corporate marketing hero/quote/brand-strip patterns should remain optional.
 
-Start with framework-neutral HTML/CSS recipes and behavior contracts.
-Applications should reuse their established accessible primitives. Add a
-versioned React or other framework adapter only when a real consuming stack
-requires it; its wrapper must not fork the common theme or interaction rules.
+Keep framework-neutral behavior contracts as the source of truth. The Step 9
+React adapter is an initial implementation for a demonstrated React consumer;
+applications may continue to use their established accessible primitives.
+The adapter must not fork the common theme or interaction rules.
 
 ### Validation to add incrementally
 
@@ -549,25 +549,38 @@ collections as the sole integration mechanism; those can be replaced on update.
 
 ## 8. Repository structure and incremental destination
 
-The token structure is intentionally incremental: keep the current static
-catalogue and root [`tokens.css`](./tokens.css) as the canonical source. The
-implemented layer boundaries are expressed by variable names and selector
-blocks rather than split into new files or packages. This preserves current
-consumers and avoids a framework conversion. The current structure is:
+The token structure is intentionally incremental: retain the existing
+catalogue hierarchy and root [`tokens.css`](./tokens.css) as the canonical
+source. The Step 9 Vite/React package adds a bounded component adapter and
+catalogue mount without moving token ownership or replacing existing
+generated exports. The current structure is:
 
 ```text
 .
 ├── README.md
 ├── DESIGN_SYSTEM_ARCHITECTURE.md
+├── package.json                       # private Step 9 package scaffold
 ├── index.html
 ├── main.js
 ├── styles.css
+├── vite.config.ts
+├── vite.library.config.ts
+├── tsconfig.json
+├── tsconfig.library.json
 ├── tokens.css                         # canonical layered source
 ├── app-theme-previews.css             # generated application adapters
+├── src/
+│   ├── index.ts                       # public package exports
+│   ├── components/
+│   │   ├── Button.tsx
+│   │   └── Input.tsx
+│   ├── styles/components.css          # namespaced component recipes
+│   └── catalogue/main.tsx             # mounts public components in catalogue
 ├── docs/
 │   ├── CATALOGUE-ARCHITECTURE.md        # information hierarchy/status/agent guidance
 │   ├── TOKEN-ARCHITECTURE.md
-│   └── COMPONENT-ARCHITECTURE.md
+│   ├── COMPONENT-ARCHITECTURE.md
+│   └── COMPONENT-LIBRARY-ARCHITECTURE.md
 ├── themes/
 │   ├── aid-modern.css                 # generated official proposal export
 │   ├── carlsberg-group.css            # generated official proposal export
@@ -585,9 +598,9 @@ consumers and avoids a framework conversion. The current structure is:
 ```
 
 Connected Worker and Portfolio Hub stylesheets remain application snapshots
-under `themes/`. Do not split token sources, move reference CSS, add a component
-package or create a release manifest until an actual distribution/consumer
-requirement justifies it and existing paths can be preserved.
+under `themes/`. Do not split token sources or move reference CSS. The initial
+private component package is a bounded React adapter, not a release or a
+replacement for the existing catalogue and exports.
 [`docs/TOKEN-ARCHITECTURE.md`](./docs/TOKEN-ARCHITECTURE.md) documents the
 implemented layers, status semantics, provenance and compatibility. A
 changelog/version marker and automated release check should precede publishing
@@ -604,9 +617,9 @@ gallery; status metadata does not approve a theme or imply production components
 | 1. Define structure | Add shared foundation candidates, theme primitives, semantic roles, status metadata and compatibility aliases | Implemented in root `tokens.css`; values and mappings remain unapproved |
 | 2. Expose official proposals | Add official IDs, standalone exports, catalogue options/downloads and retain legacy exports | Implemented; 5 token tests and both generator checks pass |
 | 3. Verify and resolve | Verify exact Malty values/source versions; approve colors, role pairs, typography, modes, responsive behavior and accessibility target | Not complete; record evidence/conflicts and owner approvals, never fabricate values |
-| 4. Define component contract | Specify shared behavior/anatomy/accessibility, semantic/component token needs and theme styling boundary | Architecture proposal documented in `docs/COMPONENT-ARCHITECTURE.md`; component recipes not implemented |
+| 4. Define component contract | Specify shared behavior/anatomy/accessibility, semantic/component token needs and theme styling boundary | Framework-neutral contract documented in `docs/COMPONENT-ARCHITECTURE.md`; implementation must preserve its pending decisions |
 | 4A. Define catalogue architecture | Organize the catalogue, define entry statuses and example metadata, preserve theme/source traceability and state agent-consumption rules | Architecture and structural metadata documented in `docs/CATALOGUE-ARCHITECTURE.md`; static page remains illustrative and theme values remain proposals |
-| 5. Implement shared recipes | Add approved framework-neutral recipes and migrate catalogue specimens incrementally | Future; blocked on required token/standards decisions and distribution strategy |
+| 5. Implement shared recipes | Add recipes and migrate catalogue specimens incrementally | Step 9 provides an initial private React/Vite package, namespaced Button/Input recipes and live catalogue mounts. These mappings remain proposals; other components and role decisions remain future work |
 | 6. Integrate agents and pilot | Publish versioned guidance and update AiD bundles; validate a consumer flow per theme | Future; no external application has been migrated |
 | 7. Deprecate deliberately | Retire duplicate inputs, old previews or aliases only after usage review and a documented transition | Future; breaking changes explicit, prior release retained, rollback verified |
 

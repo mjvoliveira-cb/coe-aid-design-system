@@ -1,0 +1,107 @@
+.aid-ds-button,
+.aid-ds-input {
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.aid-ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-block-size: var(--ds-foundation-control-height-m);
+  padding-block: var(--ds-space-2);
+  padding-inline: var(--ds-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-control);
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration),
+    color var(--ds-duration);
+}
+
+.aid-ds-button--primary {
+  background-color: var(--ds-role-action-primary-background);
+  color: var(--ds-role-action-primary-foreground);
+}
+
+.aid-ds-button--primary:hover:not(:disabled) {
+  background-color: var(--ds-role-action-primary-hover);
+}
+
+.aid-ds-button--secondary {
+  border-color: var(--ds-role-border-default);
+  background-color: var(--ds-role-surface-raised);
+  color: var(--ds-role-text-primary);
+}
+
+.aid-ds-button--secondary:hover:not(:disabled) {
+  background-color: var(--ds-role-surface-subtle);
+}
+
+.aid-ds-button:focus-visible,
+.aid-ds-field .aid-ds-input:focus-visible {
+  outline: 3px solid var(--ds-role-focus-indicator);
+  outline-offset: 3px;
+}
+
+.aid-ds-button:disabled {
+  cursor: not-allowed;
+}
+
+.aid-ds-button__busy {
+  margin-inline-start: var(--ds-space-2);
+}
+
+.aid-ds-field {
+  display: grid;
+  gap: var(--ds-space-2);
+  min-inline-size: 0;
+}
+
+.aid-ds-field__label {
+  color: var(--ds-role-text-primary);
+}
+
+.aid-ds-field .aid-ds-input {
+  inline-size: 100%;
+  min-block-size: var(--ds-foundation-control-height-m);
+  padding-block: var(--ds-space-2);
+  padding-inline: var(--ds-space-4);
+  border: 1px solid var(--ds-role-border-control);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-role-field-background);
+  color: var(--ds-role-text-primary);
+}
+
+.aid-ds-field .aid-ds-input::placeholder {
+  color: var(--ds-role-text-secondary);
+  opacity: 1;
+}
+
+.aid-ds-field .aid-ds-input:disabled {
+  cursor: not-allowed;
+}
+
+.aid-ds-field .aid-ds-input[aria-invalid="true"] {
+  border-color: var(--ds-role-error);
+}
+
+.aid-ds-field__helper {
+  color: var(--ds-role-text-secondary);
+}
+
+.aid-ds-field__error {
+  color: var(--ds-role-error);
+}
+
+.aid-ds-input-preview {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aid-ds-button {
+    transition: none;
+  }
+}
