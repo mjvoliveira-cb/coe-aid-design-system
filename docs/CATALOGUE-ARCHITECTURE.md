@@ -7,6 +7,12 @@ Scope: catalogue navigation, entry metadata, source traceability and AI-agent
 consumption only. This document does not approve design values or implement
 production components.
 
+The selected-theme colour inventory derives token names from the canonical
+stylesheet and displays their current computed colour values, grouped as
+semantic roles, palette primitives, and other colours or compatibility aliases.
+It refreshes when the theme or appearance changes and omits tokens undefined
+for that selection. This is a preview, not source approval.
+
 ## Purpose and boundaries
 
 The catalogue is a browsable reference and integrated preview for the two

@@ -19,19 +19,21 @@ const runNpm = (args, cwd) => {
   }
 };
 
-const packOutput = execFileSync(
-  npm === "npm" ? "npm" : process.execPath,
-  npm === "npm"
-    ? ["pack", "--json", "--pack-destination", root]
-    : [process.env.npm_execpath, "pack", "--json", "--pack-destination", root],
-  { cwd: root, encoding: "utf8" },
-);
-const pack = JSON.parse(packOutput)[0];
-const tarball = path.join(root, pack.filename);
-assert.ok(fs.existsSync(tarball));
-
 const consumer = fs.mkdtempSync(path.join(os.tmpdir(), "aid-ds-consumer-"));
 try {
+  const packOutput = execFileSync(
+    npm === "npm" ? "npm" : process.execPath,
+    npm === "npm"
+      ? ["pack", "--json", "--pack-destination", consumer]
+      : [process.env.npm_execpath, "pack", "--json", "--pack-destination", consumer],
+    { cwd: root, encoding: "utf8" },
+  );
+  const pack = JSON.parse(packOutput)[0];
+  const tarball = path.join(consumer, pack.filename);
+  assert.ok(fs.existsSync(tarball));
+  assert.ok(pack.files.some((file) => file.path === "docs/STANDALONE-CONSUMER.md"),
+    "The package must include the standalone consumer and agent guide.");
+
   fs.writeFileSync(
     path.join(consumer, "package.json"),
     JSON.stringify({
@@ -90,8 +92,19 @@ try {
     { cwd: consumer, stdio: "inherit" },
   );
 
+  execFileSync(process.execPath, [
+    "--input-type=module",
+    "-e",
+    `import { Button, Card, PageHeader } from "carlsberg-aid-design-system";
+     import { accessSync } from "node:fs";
+     import { fileURLToPath } from "node:url";
+     if (!Button || !Card || !PageHeader) throw new Error("Missing public exports");
+     for (const path of ["styles.css", "tokens.css", "themes/aid-modern.css", "themes/carlsberg-group.css"]) {
+       accessSync(fileURLToPath(import.meta.resolve("carlsberg-aid-design-system/" + path)));
+     }`,
+  ], { cwd: consumer, stdio: "inherit" });
+
   console.log(`Packed consumer smoke passed: ${pack.filename}`);
 } finally {
   fs.rmSync(consumer, { recursive: true, force: true });
-  fs.rmSync(tarball, { force: true });
 }

@@ -8,6 +8,7 @@
   ],
   "files": [
     "dist/",
+    "docs/STANDALONE-CONSUMER.md",
     "tokens.css",
     "themes/aid-modern.css",
     "themes/carlsberg-group.css"

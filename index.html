@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en" data-theme="aid" data-mode="light">
+<html lang="en" data-theme="aid-modern" data-mode="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Carlsberg AiD Design System</title>
   <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="themes/carlsberg-group.css">
+  <link rel="stylesheet" href="themes/aid-modern.css">
   <link rel="stylesheet" href="app-theme-previews.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="/main.js"></script>
@@ -20,10 +22,10 @@
       <select id="theme" aria-describedby="theme-help" data-catalogue-id="theme-selector" data-catalogue-status="implemented-validated" data-example-type="interactive-demo" data-catalogue-validation="manual-root-theme-switch-smoke">
         <optgroup label="Official theme proposals">
           <option value="carlsberg-group">Carlsberg Group</option>
-          <option value="aid-modern">Carlsberg AiD Modern</option>
+          <option value="aid-modern" selected>Carlsberg AiD Modern</option>
         </optgroup>
         <optgroup label="Legacy and application references">
-          <option value="aid" selected>Legacy: Carlsberg AiD system</option>
+          <option value="aid">Legacy: Carlsberg AiD system</option>
           <option value="malty">Legacy: Malty Global</option>
           <option value="carlsberg-global">Legacy: Carlsberg Global</option>
         </optgroup>
@@ -76,6 +78,9 @@
           <div class="swatch"><div class="swatch-colour" style="background:var(--ds-border)"></div><strong>Border</strong><code>--ds-border</code></div>
           <div class="swatch"><div class="swatch-colour" style="background:var(--ds-focus)"></div><strong>Focus</strong><code>--ds-focus</code></div>
         </div>
+        <h3>Selected theme token inventory</h3>
+        <p class="caption">Live computed colour values from the canonical token stylesheet. Semantic roles describe usage; palette primitives define the underlying theme colours; other colours include chart tokens and compatibility aliases. Tokens unavailable in the selected theme are omitted. These are unapproved compatibility mappings.</p>
+        <div id="colour-token-inventory"></div>
         <h3>Meaning &amp; data</h3>
         <div class="example row" id="foundation-badge-preview"></div>
         <p class="caption">Categorical chart colours are separate from status colours. Pair chart colours with labels or patterns.</p>
@@ -112,6 +117,7 @@
       <section id="type" data-catalogue-status="proposed" data-example-type="static-specimen" data-theme-scope="selected-theme" data-source-refs="Carlsberg Group theme §5; AiD Modern theme §5; Carlsberg Digital Style Guide pp. 5-6">
         <div class="section-head"><h2>Typography</h2><p>Montserrat is the required family. The excerpts compare verified source observations, not a complete or approved shared scale. Switch between the two official themes to see the current candidate specimens.</p><p class="entry-meta"><span class="catalogue-status" data-status="proposed">Proposed</span><span>Static visual specimen · selected theme</span></p></div>
         <div class="example type-list"><div><span>Display / source example</span><strong class="type-display">Make ideas happen.</strong></div><div><span>Heading / source example</span><strong class="type-heading">A clear direction</strong></div><div><span>Subheading / supporting role</span><strong class="type-subheading">From insight to action</strong></div><div><span>Body / supporting role</span><p>Build experiences that are useful, inclusive and easy to understand.</p></div><div><span>Label / caption role</span><small>Supporting information and labels</small></div></div>
+        <p class="caption">The shared font-family token is <code>--ds-foundation-font-family</code>. These are catalogue examples, not canonical type-scale or weight tokens. Font files, licensed delivery and exact shared weights remain pending.</p>
         <div class="table-wrap foundation-table"><table><caption>Selected typography evidence; values are source observations</caption><thead><tr><th scope="col">Source / role</th><th scope="col">Observed family and metrics</th><th scope="col">Evidence status</th></tr></thead><tbody><tr><th scope="row">Carlsberg Digital Style Guide, p. 5</th><td>Montserrat; headline-display 72px/64px Black; text-medium 16px/20px Regular or Bold</td><td>Verified observation; M3 compatibility and adoption pending</td></tr><tr><th scope="row">AiD Modern proposal, §5.2</th><td>Portfolio Hub records a 28px/32px, 900-weight page title; application typography varies by context</td><td>Verified application observation; shared role mapping pending</td></tr><tr><th scope="row">Shared requirement</th><td>Montserrat family; display, heading, body, label and supporting roles</td><td>Required family; assets, weights, fallback coverage and numeric scale pending</td></tr></tbody></table></div>
         <p class="caption">Do: preserve hierarchy and keep working text readable at zoom. Don't: apply compressed display leading or all-caps styling to forms and data. See the <a href="themes/carlsberg-group/THEME.md">Group</a> and <a href="themes/aid-modern/THEME.md">AiD Modern</a> typography proposals for all observations and conflicts. No font licensing/rendering or accessibility audit is implied.</p>
       </section>
@@ -295,7 +301,13 @@
           <p class="entry-sources"><a href="docs/COMPONENT-ARCHITECTURE.md">Shared data contract §7.4</a> · <a href="themes/carlsberg-group/THEME.md">Group §7.4; Guide pp. 45-46</a> · <a href="themes/aid-modern/THEME.md">Modern §7.4</a> · <a href="docs/TOKEN-ARCHITECTURE.md">Table roles</a></p>
         </article>
       </section>
-      <section id="usage" data-catalogue-status="proposed" data-example-type="documentation" data-theme-scope="shared"><div class="section-head"><span class="eyebrow">03 / ADOPTION</span><h2>Using the tokens</h2><p>Download a standalone theme or all themes. Use the same semantic names in your application and set the matching theme on the root element.</p><p class="entry-meta"><span class="catalogue-status" data-status="proposed">Proposed</span><span>Adoption documentation · theme values remain unapproved</span></p></div><div class="example"><pre><code>&lt;html data-theme="aid-modern" data-mode="light"&gt;
+      <section id="usage" data-catalogue-status="proposed" data-example-type="documentation" data-theme-scope="shared"><div class="section-head"><span class="eyebrow">03 / ADOPTION</span><h2>Using the tokens</h2><p>Download a standalone theme or all themes. Use the same semantic names in your application and set the matching theme on the root element.</p><p class="entry-meta"><span class="catalogue-status" data-status="proposed">Proposed</span><span>Adoption documentation · theme values remain unapproved</span></p></div><div class="example"><pre><code>import { Button, Card, PageHeader } from "carlsberg-aid-design-system";
+import "carlsberg-aid-design-system/tokens.css";
+import "carlsberg-aid-design-system/themes/carlsberg-group.css";
+import "carlsberg-aid-design-system/styles.css";
+
+&lt;PageHeader title="Initiatives" actions={&lt;Button&gt;Create&lt;/Button&gt;} /&gt;
+&lt;Card&gt;Supporting content&lt;/Card&gt;</code></pre><pre><code>&lt;html data-theme="aid-modern" data-mode="light"&gt;
   &lt;head&gt;
     &lt;link rel="stylesheet" href="themes/aid-modern.css"&gt;
   &lt;/head&gt;

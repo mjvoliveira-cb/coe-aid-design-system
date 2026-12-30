@@ -6,14 +6,20 @@ themes and Connected Worker / Portfolio Hub application previews remain
 available for compatibility and comparison. Source values are not automatically
 approved design decisions; consult the token status and source register.
 
+For local tarball installation, package imports, theme selection and concise
+AI-agent instructions, use the packaged [standalone consumer guide](./docs/STANDALONE-CONSUMER.md).
+The package is private and is not published to a registry.
+
 ## Run locally
 
 Install dependencies once with `npm install`, then use:
 
 ```sh
 npm run dev
+npm run typecheck
 npm run build
 npm test
+npm run test:package
 ```
 
 The catalogue is served at `/` and `/design-system` by the same Vite app. The

@@ -2,6 +2,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const vm = require("node:vm");
+const { JSDOM } = require("jsdom");
 
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -174,13 +176,45 @@ test("both official themes remain selectable and the controller switches the roo
   const html = read("index.html");
   const controller = read("main.js");
   for (const theme of ["carlsberg-group", "aid-modern"]) {
-    assert.match(html, new RegExp(`<option value="${theme}">`));
+    assert.match(html, new RegExp(`<option value="${theme}"(?: selected)?>`));
   }
   assert.match(html, /data-catalogue-id="theme-selector" data-catalogue-status="implemented-validated"/);
-  assert.match(html, /value="aid" selected/);
+  assert.match(html, /value="aid-modern" selected/);
   assert.match(html, /data-theme="aid-modern"/);
   assert.match(controller, /document\.documentElement\.dataset\.theme = selector\.value/);
   assert.ok(controller.includes('document.querySelectorAll("[data-mode]")'));
+});
+
+test("colour inventory updates role and palette values when the theme changes", () => {
+  const dom = new JSDOM(`<html data-theme="aid-modern" data-mode="light"><body>
+    <select id="theme"><option value="aid-modern">Modern</option><option value="carlsberg-group">Group</option></select>
+    <select id="appearance"><option value="light">Light</option><option value="dark">Dark</option></select>
+    <div id="colour-token-inventory"></div></body></html>`);
+  const { document, Event } = dom.window;
+  const values = {
+    "aid-modern": { "--ds-role-text-primary": "#212833", "--ds-palette-ink": "#212833", "--ds-chart-1": "#16875a", "--ds-tag-tint": "4%" },
+    "carlsberg-group": { "--ds-role-text-primary": "#0c1a14", "--ds-palette-green": "#00321e", "--ds-chart-1": "#22c55e" },
+  };
+  vm.runInNewContext(read("main.js").replace('import tokenSource from "./tokens.css?raw";', ""), {
+    document,
+    tokenSource: read("tokens.css"),
+    CSS: { supports: (_property, value) => value.startsWith("#") },
+    getComputedStyle: () => ({
+      getPropertyValue: (name) => values[document.documentElement.dataset.theme]?.[name] ?? "",
+    }),
+  });
+  const inventory = document.querySelector("#colour-token-inventory");
+  assert.match(inventory.textContent, /--ds-role-text-primary#212833/);
+  assert.match(inventory.textContent, /--ds-palette-ink#212833/);
+  assert.match(inventory.textContent, /--ds-chart-1#16875a/);
+  assert.doesNotMatch(inventory.textContent, /--ds-tag-tint/);
+  document.querySelector("#theme").value = "carlsberg-group";
+  document.querySelector("#theme").dispatchEvent(new Event("change"));
+  assert.match(inventory.textContent, /--ds-role-text-primary#0c1a14/);
+  assert.match(inventory.textContent, /--ds-palette-green#00321e/);
+  assert.match(inventory.textContent, /--ds-chart-1#22c55e/);
+  assert.doesNotMatch(inventory.textContent, /--ds-palette-ink/);
+  dom.window.close();
 });
 
 test("catalogue distinguishes bounded component implementations from proposed specimens", () => {
