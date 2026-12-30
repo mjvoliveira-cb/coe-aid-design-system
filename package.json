@@ -34,6 +34,7 @@
     "typecheck:consumer": "tsc -p tsconfig.consumer.json",
     "test:components": "vitest run",
     "test": "npm run test:components && node --test tests/*.test.cjs",
+    "test:package": "npm run build:library && node scripts/test-packed-consumer.cjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "peerDependencies": {

@@ -199,6 +199,19 @@ uses React 19.2.0; the built package was smoke-tested with React 18.3.1 and
 19.2.0. This bounded verification does not cover every version in the peer
 range.
 
+## Package verification
+
+Run the packed-consumer smoke test with:
+
+```sh
+npm run test:package
+```
+
+The check builds the library, creates a temporary consumer project, installs
+the generated npm tarball with React 19.2.0, imports the public component
+and pattern exports, and type-checks the import. It does not publish or
+create a production release.
+
 The canonical token file layers:
 
 1. Shared `--ds-foundation-*` candidates.
